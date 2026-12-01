@@ -3,11 +3,17 @@ What's new in PyObjC
 
 An overview of the relevant changes in new, and older, releases.
 
-Version 13.0.1
+Version 13.2
 --------------
 
 * Switch to using :pypi:`build` to build release artefacts, instead
   of directly invoking the various setuptools subcommands.
+
+* The package ``pyobjc-framework-KernelManagement`` is deprecated
+  and will be removed in PyObjC 14.
+
+  This should affect nobody as the corresponding Apple framework
+  has no public Objective-C API.
 
 Version 13.1
 ------------

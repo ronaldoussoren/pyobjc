@@ -784,7 +784,7 @@ The framework name links to API notes for that framework, the python packages li
 
    * - :doc:`KernelManagement </apinotes/KernelManagement>`
      - :iconify:`devicon:pypi` :pypi:`pyobjc-framework-KernelManagement`
-     -
+     - Bindings will be removed in PyObjC 14.
 
    * - :doc:`LatentSemanticMapping </apinotes/LatentSemanticMapping>`
      - :iconify:`devicon:pypi` :pypi:`pyobjc-framework-LatentSemanticMapping`

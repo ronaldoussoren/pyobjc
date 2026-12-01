@@ -78,36 +78,3 @@ Documentation
 All items exported by the objc module and all PyObjC extensions to Apple
 frameworks (the AppKit and Foundation modules) should be documented using
 docstrings.
-
-All documentation-- both standalone documents and docstrings-- should be
-marked up using reStructuredText_ [ReST].
-
-ReST in DocStrings
-++++++++++++++++++
-
-reStructuredText_ can be used in doc strings.   ReST in DocStrings works
-exactly like a standalone ReST document, but the ReST is broken up slightly
-differently.
-
-To format the DocStrings to be ReST compatible, make the following
-changes/additions to the source.  These examples were taken from source found
-in the DocUtils source tree.
-
-(1) Add appropriate ReST style fields to the top of the document as comments::
-
-        # Author: David Goodger
-        # Contact: goodger@users.sourceforge.net
-        # Copyright: This module has been placed in the public domain.
-
-(2) Add a module level variable that indicates that ReST is used to format
-    the text contained in the docstrings::
-
-        __docformat__ = 'reStructuredText'
-
-(3) Format all other DocStrings as one normally would in Python.   Use ReST
-    style markup where appropriate.   For example, bulleted lists and
-    sections might commonly appear in the module or class docstrings.   The
-    docstrings for individual methods may use example blocks, hyperlinks, or
-    any other ReST markup.
-
-.. _reStructuredText: https://docutils.sourceforge.io/rst.html

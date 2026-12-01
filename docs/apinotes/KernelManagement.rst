@@ -5,14 +5,15 @@
 API Notes: KernelManagement framework
 =====================================
 
-The full API is described in `Apple's documentation`__, both
-the C and Objective-C APIs are available (but see the `API Notes`_ below).
-
-.. __: https://developer.apple.com/documentation/kernelmanagement/?preferredLanguage=occ
+There is no documentation for this framework, and it doesn't
+really have an API.
 
 These bindings are accessed through the ``KernelManagement`` package (that is, ``import KernelManagement``).
 
 .. macosadded:: 11
+
+
+.. versiondeprecated:: 13.2 This framework binding will be removed in PyObjC 14
 
 API Notes
 ---------

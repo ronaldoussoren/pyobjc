@@ -1,6 +1,7 @@
 from PyObjCTools.TestSupport import TestCase
 
 import KernelManagement
+import objc
 
 
 class TestKernelManagement(TestCase):
@@ -9,6 +10,10 @@ class TestKernelManagement(TestCase):
         self.assertIsInstance(KernelManagement.KernelManagementVersionString, bytes)
 
         self.assertIsInstance(KernelManagement.OSKernelManagementErrorDomain, str)
+
+    def test_deprecated(self):
+        if objc.__version__.split(".")[0] >= "14":
+            self.fail("Remove the KernelManagement bindings for PyObjC 14")
 
 
 class TestCallableMetadata(TestCase):
