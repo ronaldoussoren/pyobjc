@@ -3,7 +3,7 @@ What's new in PyObjC
 
 An overview of the relevant changes in new, and older, releases.
 
-Version 13.2
+Version 13.1.1
 --------------
 
 * Switch to using :pypi:`build` to build release artefacts, instead
