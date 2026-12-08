@@ -367,7 +367,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectWithName:",
@@ -387,7 +387,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectWithID:",
@@ -407,7 +407,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtLocation:",
@@ -773,5 +773,5 @@
   "SBObject.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

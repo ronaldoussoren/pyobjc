@@ -18515,7 +18515,7 @@
           "type": "^v"
          },
          "1": {
-          "type": "?",
+          "type": "@",
           "type_name": "CandidateType"
          },
          "2": {
@@ -18544,7 +18544,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "CandidateType"
           },
           "2": {
@@ -26838,7 +26838,7 @@
            "type_name": "NSIndexPath *"
           },
           "3": {
-           "type": "?",
+           "type": "@",
            "type_name": "ItemIdentifierType"
           }
          },
@@ -26937,7 +26937,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ItemIdentifierType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "itemIdentifierForIndexPath:",
@@ -26947,8 +26947,9 @@
       "args": [
        {
         "name": "identifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42427,8 +42428,9 @@
       "args": [
        {
         "name": "sectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42445,8 +42447,9 @@
       "args": [
        {
         "name": "sectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42463,15 +42466,16 @@
       "args": [
        {
         "name": "itemIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
       "class_method": false,
       "retval": {
        "type_name": "SectionIdentifierType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "sectionIdentifierForSectionContainingItemIdentifier:",
@@ -42481,8 +42485,9 @@
       "args": [
        {
         "name": "itemIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42499,8 +42504,9 @@
       "args": [
        {
         "name": "sectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42543,8 +42549,9 @@
        },
        {
         "name": "sectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42568,8 +42575,9 @@
        },
        {
         "name": "itemIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42593,8 +42601,9 @@
        },
        {
         "name": "itemIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42641,14 +42650,16 @@
       "args": [
        {
         "name": "fromIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "toIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42665,14 +42676,16 @@
       "args": [
        {
         "name": "fromIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "toIdentifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42734,8 +42747,9 @@
        },
        {
         "name": "toSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42759,8 +42773,9 @@
        },
        {
         "name": "toSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42796,14 +42811,16 @@
       "args": [
        {
         "name": "fromSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "toSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42820,14 +42837,16 @@
       "args": [
        {
         "name": "fromSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "toSectionIdentifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -130896,7 +130915,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ItemIdentifierType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "itemIdentifierForRow:",
@@ -130906,8 +130925,9 @@
       "args": [
        {
         "name": "identifier",
+        "null_accepted": true,
         "type_name": "ItemIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -130932,7 +130952,7 @@
       "class_method": false,
       "retval": {
        "type_name": "SectionIdentifierType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "sectionIdentifierForRow:",
@@ -130942,8 +130962,9 @@
       "args": [
        {
         "name": "identifier",
+        "null_accepted": true,
         "type_name": "SectionIdentifierType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -227656,5 +227677,5 @@
   "NSWritingToolsCoordinatorContext.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

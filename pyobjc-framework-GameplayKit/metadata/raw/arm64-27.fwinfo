@@ -1618,7 +1618,7 @@
       "introduced": "10.11",
       "retval": {
        "type_name": "ComponentType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndexedSubscript:",
@@ -1648,8 +1648,9 @@
       "args": [
        {
         "name": "component",
+        "null_accepted": true,
         "type_name": "ComponentType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -1707,8 +1708,9 @@
       "args": [
        {
         "name": "component",
+        "null_accepted": true,
         "type_name": "ComponentType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -3800,7 +3802,7 @@
       "introduced": "10.11",
       "retval": {
        "type_name": "NodeType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "nodeAtGridPosition:",
@@ -4370,8 +4372,9 @@
       "args": [
        {
         "name": "node",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -5865,8 +5868,9 @@
       "args": [
        {
         "name": "node",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -5884,8 +5888,9 @@
       "args": [
        {
         "name": "node",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -5910,8 +5915,9 @@
       "args": [
        {
         "name": "node",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -6008,14 +6014,16 @@
       "args": [
        {
         "name": "startNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "endNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6033,14 +6041,16 @@
       "args": [
        {
         "name": "startNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "endNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6058,14 +6068,16 @@
       "args": [
        {
         "name": "startNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "endNode",
+        "null_accepted": true,
         "type_name": "NodeType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6211,8 +6223,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -6236,8 +6249,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -6299,8 +6313,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6318,8 +6333,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -7069,8 +7085,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -7094,8 +7111,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -7157,8 +7175,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -7176,8 +7195,9 @@
       "args": [
        {
         "name": "data",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -7286,8 +7306,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -7323,8 +7344,9 @@
       "args": [
        {
         "name": "element",
+        "null_accepted": true,
         "type_name": "ElementType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -10505,5 +10527,5 @@
   "SpriteKit+Additions.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

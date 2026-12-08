@@ -6036,7 +6036,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndex:",
@@ -6055,7 +6055,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndexedSubscript:",
@@ -6065,8 +6065,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6084,8 +6085,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -6103,8 +6105,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -6153,7 +6156,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -6202,7 +6205,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -6258,7 +6261,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -6329,7 +6332,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "firstObject",
@@ -6341,7 +6344,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "lastObject",
@@ -6366,7 +6369,7 @@
       ],
       "name": "firstObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -6376,7 +6379,7 @@
       ],
       "name": "lastObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      }
     ],
@@ -8479,7 +8482,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectBeforeChanges",
@@ -8491,7 +8494,7 @@
       "introduced": "10.13",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAfterChanges",
@@ -8532,7 +8535,7 @@
       ],
       "name": "objectBeforeChanges",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -8543,7 +8546,7 @@
       ],
       "name": "objectAfterChanges",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -11191,5 +11194,5 @@
   "PhotosTypes.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

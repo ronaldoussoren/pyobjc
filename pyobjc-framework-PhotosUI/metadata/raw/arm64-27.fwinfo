@@ -1405,6 +1405,18 @@
       },
       "selector": "landscapeAspectRatioFilter",
       "visibility": "public"
+     },
+     {
+      "args": [],
+      "class_method": true,
+      "introduced": "27.3",
+      "retval": {
+       "type_name": "PHPickerFilter *",
+       "typestr": "@",
+       "typestr_special": false
+      },
+      "selector": "portraitAspectRatioFilter",
+      "visibility": "public"
      }
     ],
     "name": "PHPickerFilter",
@@ -1551,6 +1563,17 @@
       "type_name": "PHPickerFilter *",
       "typestr": "@",
       "typestr_special": false
+     },
+     {
+      "attributes": [
+       "class",
+       "nonatomic",
+       "readonly"
+      ],
+      "name": "portraitAspectRatioFilter",
+      "type_name": "PHPickerFilter *",
+      "typestr": "@",
+      "typestr_special": false
      }
     ],
     "protocols": [
@@ -1565,7 +1588,7 @@
       "args": [
        {
         "name": "preferredSize",
-        "type_name": "PHPickerResultThumbnailSize",
+        "type_name": "PHPickerThumbnailSize",
         "typestr": "q",
         "typestr_special": false
        },
@@ -4795,7 +4818,7 @@
     "enum": "PHPhotosUIError",
     "value": 100
    },
-   "PHPickerCapabilitiesAutomaticModalInPresentation": {
+   "PHPickerCapabilitiesAutomaticInteractiveDismissal": {
     "enum": "PHPickerCapabilities",
     "value": 32
    },
@@ -4911,25 +4934,17 @@
     "enum": "PHPickerPrimaryButtonType",
     "value": 4
    },
+   "PHPickerPrimaryButtonTypeHidden": {
+    "enum": "PHPickerPrimaryButtonType",
+    "value": 1
+   },
    "PHPickerPrimaryButtonTypeNext": {
     "enum": "PHPickerPrimaryButtonType",
     "value": 6
    },
-   "PHPickerPrimaryButtonTypeNone": {
-    "enum": "PHPickerPrimaryButtonType",
-    "value": 1
-   },
    "PHPickerPrimaryButtonTypeSave": {
     "enum": "PHPickerPrimaryButtonType",
     "value": 5
-   },
-   "PHPickerResultThumbnailSizeSmall": {
-    "enum": "PHPickerResultThumbnailSize",
-    "value": 1
-   },
-   "PHPickerResultThumbnailSizeStandard": {
-    "enum": "PHPickerResultThumbnailSize",
-    "value": 2
    },
    "PHPickerSecondaryButtonTypeAutomatic": {
     "enum": "PHPickerSecondaryButtonType",
@@ -4951,9 +4966,17 @@
     "enum": "PHPickerSecondaryButtonType",
     "value": 4
    },
-   "PHPickerSecondaryButtonTypeNone": {
+   "PHPickerSecondaryButtonTypeHidden": {
     "enum": "PHPickerSecondaryButtonType",
     "value": 1
+   },
+   "PHPickerThumbnailSizeSmall": {
+    "enum": "PHPickerThumbnailSize",
+    "value": 1
+   },
+   "PHPickerThumbnailSizeStandard": {
+    "enum": "PHPickerThumbnailSize",
+    "value": 2
    },
    "PHProjectCreationSourceAlbum": {
     "enum": "PHProjectCreationSource",
@@ -5071,10 +5094,10 @@
    "PHPickerPrimaryButtonType": {
     "type": "q"
    },
-   "PHPickerResultThumbnailSize": {
+   "PHPickerSecondaryButtonType": {
     "type": "q"
    },
-   "PHPickerSecondaryButtonType": {
+   "PHPickerThumbnailSize": {
     "type": "q"
    },
    "PHProjectCreationSource": {
@@ -5887,8 +5910,8 @@
    "PHPickerMetadataOptions": "enum PHPickerMetadataOptions",
    "PHPickerMode": "enum PHPickerMode",
    "PHPickerPrimaryButtonType": "enum PHPickerPrimaryButtonType",
-   "PHPickerResultThumbnailSize": "enum PHPickerResultThumbnailSize",
    "PHPickerSecondaryButtonType": "enum PHPickerSecondaryButtonType",
+   "PHPickerThumbnailSize": "enum PHPickerThumbnailSize",
    "PHProjectCategory": "NSString *",
    "PHProjectCreationSource": "enum PHProjectCreationSource",
    "PHProjectRegionOfInterestIdentifier": "NSString *",
@@ -5916,5 +5939,5 @@
   "PhotosUITypes.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

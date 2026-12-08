@@ -2181,7 +2181,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndex:",
@@ -2205,7 +2205,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -2260,8 +2260,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -2316,8 +2317,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -2387,7 +2389,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "firstObjectCommonWithArray:",
@@ -2399,7 +2401,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -2422,8 +2424,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -2440,8 +2443,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -2464,8 +2468,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -2482,8 +2487,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -2741,7 +2747,7 @@
       "introduced": "10.8",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndexedSubscript:",
@@ -2756,7 +2762,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -2805,7 +2811,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -2861,7 +2867,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -2904,7 +2910,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -2953,7 +2959,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -3009,7 +3015,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -3052,7 +3058,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -3101,7 +3107,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -3157,7 +3163,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -3279,8 +3285,9 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -3349,7 +3356,7 @@
       "introduced": "10.6",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "firstObject",
@@ -3360,7 +3367,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "lastObject",
@@ -3393,8 +3400,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -3414,7 +3422,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -3438,8 +3446,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -3478,8 +3487,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -3618,11 +3628,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           }
          },
@@ -3720,7 +3730,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        }
       ],
@@ -4223,7 +4233,7 @@
       ],
       "name": "firstObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -4233,7 +4243,7 @@
       ],
       "name": "lastObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -8258,8 +8268,9 @@
       "args": [
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -8267,7 +8278,7 @@
       "introduced": "10.6",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectForKey:",
@@ -8277,14 +8288,16 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -8302,14 +8315,16 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -8333,8 +8348,9 @@
       "args": [
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -15703,8 +15719,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -15732,8 +15749,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -15750,8 +15768,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -22230,15 +22249,16 @@
       "args": [
        {
         "name": "aKey",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectForKey:",
@@ -22273,7 +22293,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -22335,8 +22355,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -22434,8 +22455,9 @@
        },
        {
         "name": "marker",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -22500,14 +22522,14 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
         "name": "keys",
         "null_accepted": true,
         "type_name": "KeyType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -22531,8 +22553,9 @@
       "args": [
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -22540,7 +22563,7 @@
       "introduced": "10.8",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectForKeyedSubscript:",
@@ -22555,11 +22578,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "KeyType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "3": {
@@ -22604,11 +22627,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "KeyType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "3": {
@@ -22731,11 +22754,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "KeyType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "3": {
@@ -22780,11 +22803,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "KeyType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "3": {
@@ -22864,14 +22887,14 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
         "name": "keys",
         "null_accepted": true,
         "type_name": "KeyType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        }
       ],
@@ -23040,8 +23063,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -23068,7 +23092,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -23346,7 +23370,7 @@
         "name": "buffer",
         "null_accepted": true,
         "type_name": "K  _Nullable *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -23554,7 +23578,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "valueForKey:",
@@ -24827,7 +24851,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "nextObject",
@@ -33453,8 +33477,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -33462,7 +33487,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "member:",
@@ -33484,8 +33509,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -33503,8 +33529,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -33534,8 +33561,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -33711,7 +33739,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "anyObject",
@@ -33768,7 +33796,7 @@
       ],
       "name": "anyObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -41982,8 +42010,9 @@
       "args": [
        {
         "name": "aKey",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -41991,7 +42020,7 @@
       "introduced": "10.5",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectForKey:",
@@ -42001,8 +42030,9 @@
       "args": [
        {
         "name": "aKey",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42020,14 +42050,16 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "aKey",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42457,8 +42489,9 @@
        },
        {
         "name": "unit",
+        "null_accepted": true,
         "type_name": "UnitType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -42559,7 +42592,7 @@
       "introduced": "10.12",
       "retval": {
        "type_name": "UnitType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "unit",
@@ -42587,7 +42620,7 @@
       ],
       "name": "unit",
       "type_name": "UnitType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -45002,8 +45035,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -45020,8 +45054,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -45079,8 +45114,9 @@
        },
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -45202,8 +45238,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -45226,8 +45263,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -45244,8 +45282,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -45268,8 +45307,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -45540,8 +45580,9 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -46867,8 +46908,9 @@
       "args": [
        {
         "name": "aKey",
+        "null_accepted": true,
         "type_name": "KeyType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -46885,8 +46927,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47029,8 +47072,9 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47170,8 +47214,9 @@
       "args": [
        {
         "name": "value",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47362,8 +47407,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47412,8 +47458,9 @@
        },
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -47485,8 +47532,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -47506,7 +47554,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -47628,8 +47676,9 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47653,8 +47702,9 @@
       "args": [
        {
         "name": "obj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -47686,7 +47736,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -47788,8 +47838,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -48174,8 +48225,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -48192,8 +48244,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -58439,8 +58492,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -58470,8 +58524,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -58519,8 +58574,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -58551,8 +58607,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -58591,7 +58648,7 @@
       "introduced": "10.15",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "object",
@@ -58643,7 +58700,7 @@
       ],
       "name": "object",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -58937,7 +58994,7 @@
       "introduced": "10.7",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndex:",
@@ -58947,8 +59004,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -58981,7 +59039,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -59041,7 +59099,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -59104,8 +59162,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -59212,7 +59271,7 @@
       "introduced": "10.8",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndexedSubscript:",
@@ -59251,7 +59310,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59300,7 +59359,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59356,7 +59415,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59399,7 +59458,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59448,7 +59507,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59504,7 +59563,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59547,7 +59606,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59596,7 +59655,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59652,7 +59711,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -59690,8 +59749,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -59879,7 +59939,7 @@
       "introduced": "10.7",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "firstObject",
@@ -59891,7 +59951,7 @@
       "introduced": "10.7",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "lastObject",
@@ -59962,8 +60022,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -59984,7 +60045,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -60009,8 +60070,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -60186,8 +60248,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -60206,8 +60269,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -60455,11 +60519,11 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           }
          },
@@ -60758,7 +60822,7 @@
       ],
       "name": "firstObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -60768,7 +60832,7 @@
       ],
       "name": "lastObject",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -71766,15 +71830,16 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "member:",
@@ -71809,7 +71874,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -71865,7 +71930,7 @@
       "class_method": false,
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "anyObject",
@@ -71875,8 +71940,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -72012,8 +72078,9 @@
       "args": [
        {
         "name": "anObject",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -72076,7 +72143,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -72121,7 +72188,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -72160,7 +72227,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -72205,7 +72272,7 @@
            "type": "^v"
           },
           "1": {
-           "type": "?",
+           "type": "@",
            "type_name": "ObjectType"
           },
           "2": {
@@ -72273,8 +72340,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -72294,7 +72362,7 @@
         "name": "objects",
         "null_accepted": true,
         "type_name": "ObjectType  _Nonnull const *",
-        "typestr": "^?",
+        "typestr": "^@",
         "typestr_special": false
        },
        {
@@ -72318,8 +72386,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -72378,8 +72447,9 @@
       "args": [
        {
         "name": "firstObj",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -132149,5 +132219,5 @@
   "NSZone.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

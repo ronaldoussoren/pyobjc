@@ -847,14 +847,16 @@
       "args": [
        {
         "name": "minValue",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "maxValue",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -886,14 +888,16 @@
       "args": [
        {
         "name": "minValue",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
         "name": "maxValue",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -939,7 +943,7 @@
       "introduced": "12.3",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "minValue",
@@ -951,7 +955,7 @@
       "introduced": "12.3",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "maxValue",
@@ -1002,7 +1006,7 @@
       ],
       "name": "minValue",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -1013,7 +1017,7 @@
       ],
       "name": "maxValue",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -1084,8 +1088,9 @@
       "args": [
        {
         "name": "value",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -1104,8 +1109,9 @@
       "args": [
        {
         "name": "value",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -1131,8 +1137,9 @@
       "args": [
        {
         "name": "value",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -1151,8 +1158,9 @@
       "args": [
        {
         "name": "value",
+        "null_accepted": true,
         "type_name": "ObjectType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        },
        {
@@ -1180,7 +1188,7 @@
       "introduced": "12.3",
       "retval": {
        "type_name": "ObjectType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "value",
@@ -1209,7 +1217,7 @@
       ],
       "name": "value",
       "type_name": "ObjectType",
-      "typestr": "?",
+      "typestr": "@",
       "typestr_special": false
      },
      {
@@ -6015,5 +6023,5 @@
   "CoreMediaIO.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

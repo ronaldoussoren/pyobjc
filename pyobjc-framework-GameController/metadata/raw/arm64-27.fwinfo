@@ -5626,8 +5626,9 @@
       "args": [
        {
         "name": "alias",
+        "null_accepted": true,
         "type_name": "Key",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -5635,7 +5636,7 @@
       "introduced": "13.0",
       "retval": {
        "type_name": "Element",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "elementForAlias:",
@@ -5645,8 +5646,9 @@
       "args": [
        {
         "name": "key",
+        "null_accepted": true,
         "type_name": "Key",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -5654,7 +5656,7 @@
       "introduced": "13.0",
       "retval": {
        "type_name": "Element",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectForKeyedSubscript:",
@@ -12386,5 +12388,5 @@
   "GCXboxGamepad.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

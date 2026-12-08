@@ -6061,7 +6061,7 @@
       "introduced": "10.12",
       "retval": {
        "type_name": "ResultType",
-       "typestr": "?",
+       "typestr": "@",
        "typestr_special": false
       },
       "selector": "objectAtIndexPath:",
@@ -6071,8 +6071,9 @@
       "args": [
        {
         "name": "object",
+        "null_accepted": true,
         "type_name": "ResultType",
-        "typestr": "?",
+        "typestr": "@",
         "typestr_special": false
        }
       ],
@@ -17912,5 +17913,5 @@
   "NSStagedMigrationManager.h"
  ],
  "release": "macOS 27.3",
- "sdk": "Xcode 27.3 (27C5035f)/MacOSX27.sdk"
+ "sdk": "Xcode 27.3 (27C46)/MacOSX27.sdk"
 }

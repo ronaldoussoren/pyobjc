@@ -35,7 +35,7 @@ class TestPHPicker(TestCase):
             PhotosUI.PHPickerCapabilitiesSensitivityAnalysisIntervention, 1 << 4
         )
         self.assertEqual(
-            PhotosUI.PHPickerCapabilitiesAutomaticModalInPresentation, 1 << 5
+            PhotosUI.PHPickerCapabilitiesAutomaticInteractiveDismissal, 1 << 5
         )
         self.assertEqual(
             PhotosUI.PHPickerCapabilitiesAutomaticPreferredContentSize, 1 << 6
@@ -51,13 +51,24 @@ class TestPHPicker(TestCase):
         )
         self.assertEqual(PhotosUI.PHPickerMetadataOptionsRemoveKeywords, 1 << 3)
 
-        self.assertIsEnumType(PhotosUI.PHPickerResultThumbnailSize)
-        self.assertEqual(PhotosUI.PHPickerResultThumbnailSizeSmall, 1)
-        self.assertEqual(PhotosUI.PHPickerResultThumbnailSizeStandard, 2)
+        self.assertIsEnumType(PhotosUI.PHPickerThumbnailSize)
+        self.assertEqual(PhotosUI.PHPickerThumbnailSizeSmall, 1)
+        self.assertEqual(PhotosUI.PHPickerThumbnailSizeStandard, 2)
+
+        self.assertIsEnumType(PhotosUI.PHPickerPrimaryButtonType)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeAutomatic, 0)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeHidden, 1)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeAdd, 2)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeDone, 3)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeEdit, 4)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeSave, 5)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeNext, 6)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeChoose, 7)
+        self.assertEqual(PhotosUI.PHPickerPrimaryButtonTypeContinue, 8)
 
         self.assertIsEnumType(PhotosUI.PHPickerSecondaryButtonType)
         self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeAutomatic, 0)
-        self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeNone, 1)
+        self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeHidden, 1)
         self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeCancel, 2)
         self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeBack, 3)
         self.assertEqual(PhotosUI.PHPickerSecondaryButtonTypeClose, 4)

@@ -6,6 +6,11 @@ An overview of the relevant changes in new, and older, releases.
 Version 13.1.1
 --------------
 
+* Update API bindings for 27.3
+
+  There are minor changes to the PhotosUI bindings, and all
+  extension modules are now build with Xcode 27.3.
+
 * Switch to using :pypi:`build` to build release artefacts, instead
   of directly invoking the various setuptools subcommands.
 
@@ -26,7 +31,9 @@ Version 13.1
   This used to leak a single memory segment containing pointers
   to all Objective-C classes.
 
-* Update API bindings for macOS 27.3
+* Update API bindings for macOS 27.3 (beta 2)
+
+  The extension modules are still build with Xcode 27.2.
 
 * :issue:`691`: :func:`objc.loadBundle` has a *scanClasses* parameter
   that defaults to true. That default will change in PyObjC 14.
