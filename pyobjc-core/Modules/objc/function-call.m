@@ -188,16 +188,20 @@ PyObjC_FunctionCallFunc _Nullable PyObjC_FindFunctionCaller(void*       func,
     switch (PyDict_GetItemRef( // LCOV_BR_EXCL_LINE
         special_registry, py_func, &found)) {
     case -1:
-        return NULL; // LCOV_EXCL_LINE
+        // LCOV_EXCL_START
+        Py_CLEAR(py_func);
+        return NULL;
+        // LCOV_EXCL_STOP
     case 0:
         found = find_signature(signature);
         if (found == NULL) {
+            Py_CLEAR(py_func);
             return NULL;
         }
         break;
         /* case 1: pass */
     }
-
+    Py_CLEAR(py_func);
     result = (PyObjC_FunctionCallFunc)PyCapsule_GetPointer(found, "objc.__funcblock__");
     Py_CLEAR(found);
     return result;

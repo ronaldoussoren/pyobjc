@@ -20,6 +20,11 @@ Version 13.1.1
   This should affect nobody as the corresponding Apple framework
   has no public Objective-C API.
 
+* Fix reference leak in SIMD support for :class:`objc.function`
+
+  This used to leak a Python int for every instance of
+  :class:`objc.function` created.
+
 Version 13.1
 ------------
 
