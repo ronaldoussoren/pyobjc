@@ -2449,7 +2449,8 @@ PyObject* _Nullable /*  XXX: No longer necessary. Is this true given
 }
 
 int
-depythonify_python_object(PyObject* argument, id* datum)
+depythonify_python_object(PyObject*                                    argument,
+                          id* __attribute__((ns_returns_autoreleased)) datum)
 {
     PyObject* anObject;
 
@@ -2460,7 +2461,7 @@ depythonify_python_object(PyObject* argument, id* datum)
 
     *datum = PyObjC_FindObjCProxy(argument);
     if (*datum != nil) {
-        [[(*datum) retain] autorelease];
+        [(*datum) autorelease];
         return 0;
     }
 

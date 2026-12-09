@@ -6,6 +6,13 @@ An overview of the relevant changes in new, and older, releases.
 Version 13.1.1
 --------------
 
+* :issue:`698`: Fix reference leak when reusing Objective-C proxies for
+  plain python values.
+
+  This issue has been present since PyObjC 11, introduced while
+  cleaning up the mapping from Python values to their Objective-C
+  proxy.
+
 * Update API bindings for 27.3
 
   There are minor changes to the PhotosUI bindings, and all
@@ -24,6 +31,7 @@ Version 13.1.1
 
   This used to leak a Python int for every instance of
   :class:`objc.function` created.
+
 
 Version 13.1
 ------------
