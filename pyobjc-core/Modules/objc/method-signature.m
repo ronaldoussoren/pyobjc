@@ -214,7 +214,8 @@ static struct _PyObjC_ArgDescr* _Nullable alloc_argdescr(
     }
     memset(retval, 0, sizeof(*retval));
     if (tmpl && tmpl->type) {
-        retval->type = PyObjCUtil_Strdup(tmpl->type);
+        // retval->type = PyObjCUtil_Strdup(tmpl->type);
+        retval->type = tmpl->type;
         if (retval->type == NULL) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
             PyMem_Free(retval);
@@ -1867,7 +1868,8 @@ static struct _PyObjC_ArgDescr* _Nullable merge_descr(
                 break;
             default:
                 strlcpy(tp, withoutModifiers, bufsize);
-                descr->type = tp;
+                descr->typeOverride = YES;
+                descr->type         = tp;
             }
         }
     }
