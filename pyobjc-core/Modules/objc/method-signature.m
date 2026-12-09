@@ -1931,7 +1931,8 @@ process_metadata_object(PyObjCMethodSignature* methinfo, PyObjCMethodSignature* 
                 return -1;                   // LCOV_EXCL_LINE
             }
         }
-        switch (*PyObjCRT_SkipTypeQualifiers(methinfo->rettype->type)) {
+        assert(methinfo->rettype->type != NULL);
+        switch (*(char* _Nonnull)PyObjCRT_SkipTypeQualifiers(methinfo->rettype->type)) {
         case _C_ID:
             methinfo->rettype->alreadyRetained    = YES;
             methinfo->rettype->hasAlreadyRetained = YES;
