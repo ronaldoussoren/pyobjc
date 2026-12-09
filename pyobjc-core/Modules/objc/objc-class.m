@@ -2104,6 +2104,7 @@ static inline PyObject* _Nullable _type_lookup_instance_harder(PyObject*     cla
                     // LCOV_EXCL_STOP
                 }
 
+                free(methods);
                 return result;
             }
         }

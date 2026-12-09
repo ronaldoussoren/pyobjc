@@ -254,6 +254,7 @@ static PyObject* _Nullable make_dict(PyObject* self, int class_method)
             switch (PyDict_GetItemRef(res, py_name, &v)) { // LCOV_BR_EXCL_LINE
             case -1:
                 // LCOV_EXCL_START
+                free(methods);
                 Py_CLEAR(py_name);
                 Py_CLEAR(res);
                 return NULL;
@@ -316,6 +317,7 @@ static PyObject* _Nullable make_dict(PyObject* self, int class_method)
 
             if (unlikely(PyDict_SetItem(res, py_name, v) == -1)) { // LCOV_BR_EXCL_LINE
                 // LCOV_EXCL_START
+                free(methods);
                 Py_DECREF(v);
                 Py_DECREF(res);
                 Py_CLEAR(py_name);

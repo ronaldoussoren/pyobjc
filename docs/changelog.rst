@@ -32,6 +32,10 @@ Version 13.1.1
   This used to leak a Python int for every instance of
   :class:`objc.function` created.
 
+* Fix memory leak while resolving methods on the Objective-C class.
+
+  This primarily affects code that resolve a lot of different methods
+  as the result of resolving a method is cached.
 
 Version 13.1
 ------------

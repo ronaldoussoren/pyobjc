@@ -460,6 +460,7 @@ static inline PyObject* _Nullable _type_lookup_harder(PyTypeObject* tp, PyObject
 
             if (unlikely(hidden == NULL && PyErr_Occurred())) { // LCOV_BR_EXCL_LINE
                 // LCOV_EXCL_START
+                free(methods);
                 Py_CLEAR(mro);
                 return NULL;
                 // LCOV_EXCL_STOP
