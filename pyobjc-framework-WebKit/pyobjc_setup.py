@@ -156,14 +156,21 @@ class oc_egg_info(egg_info.egg_info):
 
 class oc_test(Command):
     description = "run test suite"
-    user_options = [("verbosity=", None, "print what tests are run")]
+    user_options = [
+        ("verbosity=", None, "print what tests are run"),
+        ("leaks", None, "run leaks(1) after testing"),
+    ]
 
     def initialize_options(self):
         self.verbosity = "1"
+        self.leaks = 0
 
     def finalize_options(self):
         if isinstance(self.verbosity, str):
             self.verbosity = int(self.verbosity)
+
+        if isinstance(self.leaks, str):
+            self.leaks = int(self.leaks)
 
     def cleanup_environment(self):
         ei_cmd = self.get_finalized_command("egg_info")
@@ -242,6 +249,10 @@ class oc_test(Command):
 
         finally:
             self.remove_from_sys_path()
+
+            if self.leaks:
+                subprocess.run(["leaks", str(os.getpid())])
+                # subprocess.run(["heap", str(os.getpid())])
 
 
 CLASSIFIERS = list(

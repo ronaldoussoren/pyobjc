@@ -250,6 +250,9 @@ class oc_test(Command):
         if isinstance(self.verbosity, str):
             self.verbosity = int(self.verbosity)
 
+        if isinstance(self.leaks, str):
+            self.leaks = int(self.leaks)
+
     def cleanup_environment(self):
         ei_cmd = self.get_finalized_command("egg_info")
         egg_name = ei_cmd.egg_name.replace("-", "_")
@@ -348,6 +351,7 @@ class oc_test(Command):
 
             if self.leaks:
                 subprocess.run(["leaks", str(os.getpid())])
+                # subprocess.run(["heap", str(os.getpid())])
 
 
 class oc_egg_info(egg_info.egg_info):

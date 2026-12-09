@@ -38,4 +38,8 @@ scan-build:
 	    python3 setup.py build_ext
 	open build/scan-build*/index.html
 
-.PHONY: info c-coverage
+leaks:
+	env PYTHONMALLOC=malloc MallocStackLogging=1 python setup.py test --leaks
+
+
+.PHONY: info c-coverage scan-build leaks
