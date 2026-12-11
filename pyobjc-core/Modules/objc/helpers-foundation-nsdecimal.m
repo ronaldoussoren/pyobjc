@@ -189,8 +189,7 @@ decimal_new(PyTypeObject* type __attribute__((__unused__)), PyObject* _Nullable 
     }
 
     if (unlikely(decimal_init((PyObject*)self, args, kwds) == -1)) {
-        Py_DECREF(self);
-        self = NULL;
+        Py_CLEAR(self);
         return NULL;
     }
 
