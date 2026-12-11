@@ -447,7 +447,7 @@ static NSException* _Nullable python_exception_to_objc(void)
                                                 reason:@"Cannot convert Python exception"
                                               userInfo:nil];
         }
-        return result;
+        return [result autorelease];
     }
 
     args = PyObject_GetAttrString(exc_value, "_pyobjc_info_");
