@@ -322,7 +322,7 @@ PyObject* _Nullable PyObjCCreateOpaquePointerType(const char* name, const char* 
 
     PyType_Spec opaque_spec = {
         /* The string in .name must stay valid for the lifetime of the type */
-        .name      = PyObjCUtil_Strdup(dot != NULL ? name : buf),
+        .name      = dot != NULL ? name : buf,
         .basicsize = sizeof(OpaquePointerObject),
         .itemsize  = 0,
         .flags     = Py_TPFLAGS_DEFAULT | Py_TPFLAGS_HAVE_GC | Py_TPFLAGS_HEAPTYPE,
