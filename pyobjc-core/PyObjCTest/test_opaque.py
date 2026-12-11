@@ -16,11 +16,14 @@ class TestFromPython(TestCase):
         self.assertEqual(repr(BarHandle), "<class 'Mod.BarHandle'>")
 
         f = OC_OpaqueTest.createBarWithFirst_andSecond_(1.0, 4.5)
-        self.assertIsInstance(f, BarHandle)
-        x = OC_OpaqueTest.getFirst_(f)
-        self.assertEqual(x, 1.0)
-        x = OC_OpaqueTest.getSecond_(f)
-        self.assertEqual(x, 4.5)
+        try:
+            self.assertIsInstance(f, BarHandle)
+            x = OC_OpaqueTest.getFirst_(f)
+            self.assertEqual(x, 1.0)
+            x = OC_OpaqueTest.getSecond_(f)
+            self.assertEqual(x, 4.5)
+        finally:
+            OC_OpaqueTest.deleteBar_(f)
 
         # NULL pointer is converted to None
         self.assertEqual(OC_OpaqueTest.nullBar(), None)
@@ -81,29 +84,34 @@ class TestFromC(TestCase):
 
     def testBasic(self):
         f = OC_OpaqueTest.createFoo_(99)
-        self.assertIsInstance(f, FooHandle)
-        self.assertEqual(OC_OpaqueTest.getValueOf_(f), 99)
+        try:
+            self.assertIsInstance(f, FooHandle)
+            self.assertEqual(OC_OpaqueTest.getValueOf_(f), 99)
 
-        self.assertHasAttr(f, "__pointer__")
-        self.assertIsInstance(f.__pointer__, int)
+            self.assertHasAttr(f, "__pointer__")
+            self.assertIsInstance(f.__pointer__, int)
 
-        # NULL pointer is converted to None
-        self.assertEqual(OC_OpaqueTest.nullFoo(), None)
+            # NULL pointer is converted to None
+            self.assertEqual(OC_OpaqueTest.nullFoo(), None)
 
-        # There is no exposed type object that for PyCObject, test the
-        # type name instead
-        self.assertEqual(type(f.__cobject__()).__name__, "PyCapsule")
+            # There is no exposed type object that for PyCObject, test the
+            # type name instead
+            self.assertEqual(type(f.__cobject__()).__name__, "PyCapsule")
 
-        # Check round tripping through a PyCObject.
-        co = f.__cobject__()
-        g = FooHandle(cobject=co)
-        self.assertEqual(f.__pointer__, g.__pointer__)
+            # Check round tripping through a PyCObject.
+            co = f.__cobject__()
+            g = FooHandle(cobject=co)
+            self.assertEqual(f.__pointer__, g.__pointer__)
 
-        # Check roundtripping to a c_void_p
-        cptr = f.__c_void_p__()
-        self.assertIsInstance(cptr, ctypes.c_void_p)
-        g = FooHandle(c_void_p=cptr)
-        self.assertEqual(f.__pointer__, g.__pointer__)
+            # Check roundtripping to a c_void_p
+            cptr = f.__c_void_p__()
+            self.assertIsInstance(cptr, ctypes.c_void_p)
+            g = FooHandle(c_void_p=cptr)
+            self.assertEqual(f.__pointer__, g.__pointer__)
+
+        finally:
+            OC_OpaqueTest.deleteFoo_(f)
+            del f
 
         # Check that NULL pointers result in None
         cptr = ctypes.c_voidp(0)
