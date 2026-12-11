@@ -54,8 +54,15 @@
 
 + (id)dict:(NSDictionary*)dict getItemInstanceOf:(Class)cls
 {
-    id key    = [[cls alloc] init];
-    id result = [dict objectForKey:key];
+    id key = [[cls alloc] init];
+    id result;
+
+    @try {
+        result = [dict objectForKey:key];
+    } @catch (NSException* exc) {
+        [key release];
+        @throw exc;
+    }
     [key release];
     return result;
 }
@@ -68,14 +75,25 @@
 + (void)dict:(NSMutableDictionary*)dict setInstanceOf:(Class)cls value:(id)value
 {
     id key = [[cls alloc] init];
-    [dict setObject:value forKey:key];
+    @try {
+        [dict setObject:value forKey:key];
+    } @catch (NSException* exc) {
+        [key release];
+        @throw exc;
+    }
+
     [key release];
 }
 
 + (void)dict:(NSMutableDictionary*)dict set:(id)key valueInstanceOf:(Class)cls
 {
     id value = [[cls alloc] init];
-    [dict setObject:value forKey:key];
+    @try {
+        [dict setObject:value forKey:key];
+    } @catch (NSException* exc) {
+        [value release];
+        @throw exc;
+    }
     [value release];
 }
 
@@ -87,7 +105,12 @@
 + (void)dict:(NSMutableDictionary*)dict removeInstanceOf:(Class)cls
 {
     id key = [[cls alloc] init];
-    [dict removeObjectForKey:key];
+    @try {
+        [dict removeObjectForKey:key];
+    } @catch (NSException* exc) {
+        [key release];
+        @throw exc;
+    }
     [key release];
 }
 

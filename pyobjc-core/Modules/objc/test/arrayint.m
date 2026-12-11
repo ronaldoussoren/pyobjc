@@ -46,24 +46,32 @@
                        offset:(NSUInteger)offset
                          from:(Class)value
 {
+    id ref = nil;
     @try {
-        id ref = [[value alloc] init];
+        ref = [[value alloc] init];
         [array replaceObjectAtIndex:offset withObject:ref];
         [ref release];
         return nil;
     } @catch (NSException* exc) {
+        if (ref != nil) {
+            [ref release];
+        }
         return exc;
     }
 }
 
 + (id _Nullable)addToArray:(NSMutableArray*)array from:(Class)value
 {
+    id ref = nil;
     @try {
-        id ref = [[value alloc] init];
+        ref = [[value alloc] init];
         [array addObject:ref];
         [ref release];
         return nil;
     } @catch (NSException* exc) {
+        if (ref != nil) {
+            [ref release];
+        }
         return exc;
     }
 }
@@ -82,12 +90,16 @@
                          offset:(NSUInteger)offset
                            from:(Class)value
 {
+    id ref = nil;
     @try {
-        id ref = [[value alloc] init];
+        ref = [[value alloc] init];
         [array insertObject:ref atIndex:offset];
         [ref release];
         return nil;
     } @catch (NSException* exc) {
+        if (ref != nil) {
+            [ref release];
+        }
         return exc;
     }
 }

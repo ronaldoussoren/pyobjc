@@ -1675,11 +1675,17 @@ def generate_testext_callimp(stream, signature, instance=True, function_list=Non
             f'        tmp = PyObjC_ObjCToPython("{parts[idx + offset].decode()}", &arg{idx});',
             file=stream,
         )
-        print("        if (tmp == NULL) PyObjC_GIL_FORWARD_EXC();", file=stream)
-
-        # This leaks 'tmp' on error, but that's not a problem for tests
         print(
-            "        if (PyList_Append(items, tmp) == -1) PyObjC_GIL_FORWARD_EXC();",
+            "        if (tmp == NULL) { Py_CLEAR(items); PyObjC_GIL_FORWARD_EXC(); }",
+            file=stream,
+        )
+
+        print(
+            "        if (PyList_Append(items, tmp) == -1) { Py_CLEAR(tmp); PyObjC_GIL_FORWARD_EXC(); }",
+            file=stream,
+        )
+        print(
+            "        Py_CLEAR(tmp);",
             file=stream,
         )
 

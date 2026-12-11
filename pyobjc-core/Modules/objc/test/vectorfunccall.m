@@ -95,10 +95,15 @@ v3fid_(id arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -119,10 +124,15 @@ idsimdfloat4x4_(simd_float4x4 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -143,25 +153,45 @@ idsimdfloat4x4_f_f_q_(simd_float4x4 arg0, float arg1, float arg2, long long arg3
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -182,15 +212,25 @@ Bid_v3f_(id arg0, simd_float3 arg1)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return YES;
 }
@@ -211,10 +251,15 @@ simdfloat3x3id_(id arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float3x3){{(vector_float3){0.0, 1.5, 3.0},
                             (vector_float3){0.0, 1.5, 3.0},
@@ -237,10 +282,15 @@ simdfloat4x4id_(id arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -263,15 +313,25 @@ simdfloat4x4id_q_(id arg0, long long arg1)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -295,25 +355,45 @@ CGPointv2f_CGRect_Q_Q_(simd_float2 arg0, CGRect arg1, unsigned long long arg2,
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{CGRect={CGPoint=dd}{CGSize=dd}}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CGPoint){1.0, 2.0};
 }
@@ -334,10 +414,15 @@ v3fSCNVector3_(SCNVector3 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{SCNVector3=ddd}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -358,10 +443,15 @@ SCNVector3v3f_(simd_float3 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (SCNVector3){1.0, 2.0, 3.0};
 }
@@ -382,10 +472,15 @@ v4fSCNVector4_(SCNVector4 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{SCNVector4=dddd}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float4){0.0, 1.5, 3.0, 4.5};
 }
@@ -406,10 +501,15 @@ SCNVector4v4f_(simd_float4 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (SCNVector4){1.0, 2.0, 3.0, 4.0};
 }
@@ -430,10 +530,15 @@ simdfloat4x4CATransform3D_(CATransform3D arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{CATransform3D=dddddddddddddddd}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -456,10 +561,15 @@ CATransform3Dsimdfloat4x4_(simd_float4x4 arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CATransform3D){1.0, 2.0,  3.0,  4.0,  5.0,  6.0,  7.0,  8.0,
                            9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0};
@@ -482,25 +592,45 @@ simdfloat4x4cp_frame_C_v4f_v2f_(cp_frame* arg0, unsigned char arg1, simd_float4 
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_frame=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("C", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -524,20 +654,35 @@ simdfloat4x4cp_drawable_C_Q_(cp_drawable* arg0, unsigned char arg1,
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_drawable=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("C", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -560,10 +705,15 @@ v4fcp_view_(cp_view* arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_view=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float4){0.0, 1.5, 3.0, 4.5};
 }
@@ -585,30 +735,55 @@ simdfloat4x4cp_frame_I_C_v4f_v2f_(cp_frame* arg0, unsigned int arg1, unsigned ch
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_frame=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("I", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("C", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -631,15 +806,25 @@ vcp_drawable_v2f_(cp_drawable* arg0, simd_float2 arg1)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_drawable=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -659,10 +844,15 @@ v2fcp_drawable_(cp_drawable* arg0)
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{cp_drawable=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }

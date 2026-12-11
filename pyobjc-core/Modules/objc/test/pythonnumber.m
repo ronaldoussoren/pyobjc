@@ -221,8 +221,14 @@
 }
 + (BOOL)number:(NSNumber*)a isLessThanInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isLessThan:value];
+    BOOL result;
+    id   value = [[b alloc] init];
+    @try {
+        result = [a isLessThan:value];
+    } @catch (NSException* exc) {
+        [value release];
+        @throw exc;
+    }
     [value release];
     return result;
 }

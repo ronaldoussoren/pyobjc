@@ -185,10 +185,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double2){0.0, 1.5};
 }
@@ -208,10 +213,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double2){0.0, 1.5};
 }
@@ -261,10 +271,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -284,10 +299,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -307,10 +327,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -330,10 +355,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -353,10 +383,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -376,10 +411,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float2){0.0, 1.5};
 }
@@ -429,10 +469,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double3){0.0, 1.5, 3.0};
 }
@@ -452,10 +497,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double3){0.0, 1.5, 3.0};
 }
@@ -505,15 +555,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -533,15 +593,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -561,10 +631,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -584,10 +659,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -607,15 +687,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -635,15 +725,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -663,10 +763,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -686,10 +791,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -709,10 +819,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -732,10 +847,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -755,10 +875,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -778,10 +903,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float3){0.0, 1.5, 3.0};
 }
@@ -801,10 +931,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double4){0.0, 1.5, 3.0, 4.5};
 }
@@ -824,10 +959,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_double4){0.0, 1.5, 3.0, 4.5};
 }
@@ -877,10 +1017,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float4){0.0, 1.5, 3.0, 4.5};
 }
@@ -900,10 +1045,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_float4){0.0, 1.5, 3.0, 4.5};
 }
@@ -923,10 +1073,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_int4){0, 1, 2, 3};
 }
@@ -946,10 +1101,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (vector_int4){0, 1, 2, 3};
 }
@@ -969,15 +1129,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -997,15 +1167,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1025,15 +1205,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1053,15 +1243,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1081,10 +1281,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1104,10 +1309,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1127,25 +1337,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1165,25 +1395,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1203,15 +1453,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1231,15 +1491,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1259,10 +1529,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1282,10 +1557,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1305,25 +1585,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1343,25 +1643,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1381,30 +1701,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("#", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1424,30 +1769,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("#", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1467,10 +1837,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1490,10 +1865,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1519,40 +1899,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1578,40 +1993,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1636,35 +2086,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1689,35 +2169,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1741,30 +2251,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1788,30 +2323,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1836,35 +2396,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1889,35 +2479,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1937,25 +2557,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -1975,25 +2615,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2017,30 +2677,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2064,30 +2749,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2111,30 +2821,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2158,30 +2893,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3I>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2207,40 +2967,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2266,40 +3061,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2319,25 +3149,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2357,25 +3207,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2395,10 +3265,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2418,10 +3293,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2445,30 +3325,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2d>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2d>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2492,30 +3397,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2d>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2d>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2535,15 +3465,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2563,15 +3503,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2591,15 +3541,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2619,15 +3579,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2647,15 +3617,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2675,15 +3655,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2703,20 +3693,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2736,20 +3741,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2769,25 +3789,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2807,25 +3847,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2845,20 +3905,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2878,20 +3953,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2911,20 +4001,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2944,20 +4049,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -2977,20 +4097,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3010,20 +4145,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<4f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3043,20 +4193,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3076,20 +4241,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3116,45 +4296,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3181,45 +4401,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3245,40 +4505,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3304,40 +4599,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3364,45 +4694,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3429,45 +4799,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3488,15 +4898,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3516,15 +4936,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3546,15 +4976,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3574,15 +5014,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3606,20 +5056,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3641,20 +5106,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3675,15 +5155,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float2x2=[2<2f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3703,15 +5193,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float2x2=[2<2f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3731,15 +5231,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float3x3=[3<3f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3759,15 +5269,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float3x3=[3<3f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3787,15 +5307,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3815,15 +5345,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3844,15 +5384,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3872,15 +5422,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3902,20 +5462,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3935,20 +5510,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -3969,25 +5559,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4010,25 +5620,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4048,20 +5678,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4081,20 +5726,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4114,25 +5774,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("#", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4152,25 +5832,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("#", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4197,45 +5897,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4262,45 +6002,85 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg7);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4326,40 +6106,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4385,40 +6200,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4443,35 +6293,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4496,35 +6376,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4550,40 +6460,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4609,40 +6554,75 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("i", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColor=}", &arg6);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4662,25 +6642,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4700,25 +6700,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4738,25 +6758,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4776,25 +6816,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4815,10 +6875,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4838,10 +6903,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4863,15 +6933,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4891,15 +6971,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4921,10 +7011,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4944,10 +7039,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4969,15 +7069,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -4997,15 +7107,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{GKQuad=<2f><2f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5027,10 +7147,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLVoxelIndexExtent=<4i><4i>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5050,10 +7175,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLVoxelIndexExtent=<4i><4i>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5074,10 +7204,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5097,10 +7232,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5120,15 +7260,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5148,15 +7298,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return @"hello";
 }
@@ -5176,30 +7336,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5219,30 +7404,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5267,35 +7477,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5320,35 +7560,65 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("f", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg5);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5368,30 +7638,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5411,30 +7706,55 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg4);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return NO;
 }
@@ -5454,10 +7774,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CGColorRef) @"color!";
 }
@@ -5477,10 +7802,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CGColorRef) @"color!";
 }
@@ -5500,15 +7830,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColorSpace=}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CGColorRef) @"color!";
 }
@@ -5528,15 +7868,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("^{CGColorSpace=}", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (CGColorRef) @"color!";
 }
@@ -5556,10 +7906,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return 2500000000.0;
 }
@@ -5579,10 +7934,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return 2500000000.0;
 }
@@ -5602,10 +7962,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return 2500000000.0;
 }
@@ -5625,10 +7990,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return 2500000000.0;
 }
@@ -5648,10 +8018,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5670,10 +8045,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5692,15 +8072,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5719,15 +8109,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5746,10 +8146,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5768,10 +8173,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5790,15 +8200,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5817,15 +8237,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<2f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5844,10 +8274,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5866,10 +8301,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5888,15 +8328,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5915,15 +8365,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5942,10 +8402,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5964,10 +8429,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -5986,15 +8456,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6013,15 +8493,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6040,20 +8530,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6072,20 +8577,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6104,15 +8624,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6131,15 +8661,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<3f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6158,15 +8698,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6185,15 +8735,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4d>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6212,10 +8772,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6234,10 +8799,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6256,15 +8826,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6283,15 +8863,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4f>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6310,10 +8900,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6332,10 +8927,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6354,20 +8954,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6386,20 +9001,35 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6418,25 +9048,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6455,25 +9105,45 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2f>", &arg2);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("q", &arg3);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6492,15 +9162,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6519,15 +9199,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("f", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<2i>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6547,10 +9237,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6569,10 +9264,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6593,15 +9293,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6620,15 +9330,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MDLAxisAlignedBoundingBox=<3f><3f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("Z", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6648,10 +9368,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_double4x4=[4<4d>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6670,10 +9395,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_double4x4=[4<4d>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6692,15 +9422,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_double4x4=[4<4d>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6719,15 +9459,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_double4x4=[4<4d>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6746,10 +9496,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float2x2=[2<2f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6768,10 +9523,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float2x2=[2<2f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6790,10 +9550,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float3x3=[3<3f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6812,10 +9577,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float3x3=[3<3f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6834,10 +9604,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6856,10 +9631,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6878,15 +9658,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6905,15 +9695,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6933,15 +9733,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatd=<4d>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6960,15 +9770,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatd=<4d>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -6989,10 +9809,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7011,10 +9836,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7035,15 +9865,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7062,15 +9902,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("<3f>", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7091,15 +9941,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7118,15 +9978,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_quatf=<4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
 }
 
@@ -7211,10 +10081,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (GKTriangle){{(vector_float3){-18.5, -19.5, -110.5},
                          (vector_float3){-111.5, -112.5, -113.5},
@@ -7236,10 +10111,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("Q", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (GKTriangle){{(vector_float3){-18.5, -19.5, -110.5},
                          (vector_float3){-111.5, -112.5, -113.5},
@@ -7297,10 +10177,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MDLAxisAlignedBoundingBox){(vector_float3){-8.0, -9.0, -10.0},
                                        (vector_float3){-11.0, -12.0, -13.0}};
@@ -7321,10 +10206,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("<4i>", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MDLAxisAlignedBoundingBox){(vector_float3){-8.0, -9.0, -10.0},
                                        (vector_float3){-11.0, -12.0, -13.0}};
@@ -7347,10 +10237,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MDLAxisAlignedBoundingBox){(vector_float3){-8.0, -9.0, -10.0},
                                        (vector_float3){-11.0, -12.0, -13.0}};
@@ -7371,10 +10266,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MDLAxisAlignedBoundingBox){(vector_float3){-8.0, -9.0, -10.0},
                                        (vector_float3){-11.0, -12.0, -13.0}};
@@ -7431,10 +10331,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MPSFunctions_AABB=<4f><4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MPSFunctions_AABB){(vector_float4){1.0, 2.0, 3.0, 4.0},
                                (vector_float4){-1.0, -2.0, -3.0, -4.0}};
@@ -7455,10 +10360,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{MPSFunctions_AABB=<4f><4f>}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (MPSFunctions_AABB){(vector_float4){1.0, 2.0, 3.0, 4.0},
                                (vector_float4){-1.0, -2.0, -3.0, -4.0}};
@@ -7584,10 +10494,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_double4x4){
         {(vector_double4){0.0, 1.5, 3.0, 4.5}, (vector_double4){0.0, 1.5, 3.0, 4.5},
@@ -7609,10 +10524,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_double4x4){
         {(vector_double4){0.0, 1.5, 3.0, 4.5}, (vector_double4){0.0, 1.5, 3.0, 4.5},
@@ -7766,15 +10686,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7796,15 +10726,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("@", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("d", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7826,10 +10766,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7851,10 +10796,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7876,15 +10826,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7906,15 +10866,25 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("{simd_float4x4=[4<4f>]}", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
         tmp = PyObjC_ObjCToPython("@", &arg1);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_float4x4){
         {(vector_float4){0.0, 1.5, 3.0, 4.5}, (vector_float4){0.0, 1.5, 3.0, 4.5},
@@ -7937,10 +10907,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_quatd){(vector_double4){0.0, 1.5, 3.0, 4.5}};
 }
@@ -7960,10 +10935,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_quatd){(vector_double4){0.0, 1.5, 3.0, 4.5}};
 }
@@ -8017,10 +10997,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_quatf){(vector_float4){0.0, 1.5, 3.0, 4.5}};
 }
@@ -8040,10 +11025,15 @@ static BOOL      shouldRaise = NO;
         if (items == NULL)
             PyObjC_GIL_FORWARD_EXC();
         tmp = PyObjC_ObjCToPython("d", &arg0);
-        if (tmp == NULL)
+        if (tmp == NULL) {
+            Py_CLEAR(items);
             PyObjC_GIL_FORWARD_EXC();
-        if (PyList_Append(items, tmp) == -1)
+        }
+        if (PyList_Append(items, tmp) == -1) {
+            Py_CLEAR(tmp);
             PyObjC_GIL_FORWARD_EXC();
+        }
+        Py_CLEAR(tmp);
     PyObjC_END_WITH_GIL
     return (simd_quatf){(vector_float4){0.0, 1.5, 3.0, 4.5}};
 }

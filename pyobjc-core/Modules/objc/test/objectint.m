@@ -407,9 +407,15 @@ struct objectvaluearray {
 
 + (id)selectorWithArgAndArgOf:(NSObject*)object
 {
+    NSObject* result;
     NSObject* value = [[OC_NoPythonRepresentation alloc] initAllowPython:NO];
 
-    NSObject* result = [object selectorWithArg:value andArg:value];
+    @try {
+        result = [object selectorWithArg:value andArg:value];
+    } @catch (NSException* exc) {
+        [value release];
+        @throw exc;
+    }
 
     [value release];
 
