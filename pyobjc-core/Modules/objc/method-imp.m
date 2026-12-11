@@ -147,6 +147,10 @@ imp_dealloc(PyObject* _self)
 {
     PyObjCIMPObject* self = (PyObjCIMPObject*)_self;
     Py_XDECREF(self->signature);
+    if (self->cif != NULL) {
+        PyObjCFFI_FreeCIF(self->cif);
+        self->cif = NULL;
+    }
     PyTypeObject* tp = Py_TYPE(self);
     PyObject_Free(self);
     Py_DECREF(tp);
