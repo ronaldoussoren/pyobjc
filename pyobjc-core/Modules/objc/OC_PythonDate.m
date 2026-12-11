@@ -58,6 +58,7 @@ NS_ASSUME_NONNULL_BEGIN
         [self release];
         return nil;
     }
+    Py_CLEAR(ts);
 
     /* Convert to Cocoa's epoch */
     timeSinceEpoch -= NSTimeIntervalSince1970;

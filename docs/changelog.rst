@@ -37,6 +37,9 @@ Version 13.1.1
   This primarily affects code that resolve a lot of different methods
   as the result of resolving a method is cached.
 
+* Fix reference leak when converting a python :class`datetime.datetime`
+  instance to an Objective-C object.
+
 Version 13.1
 ------------
 
