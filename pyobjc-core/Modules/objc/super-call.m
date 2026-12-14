@@ -181,8 +181,11 @@ PyObjC_RegisterMethodMapping(_Nullable Class class, SEL sel, PyObjC_CallFunc cal
             // LCOV_EXCL_STOP
         }
         Py_DECREF(py_selname);
+        break;
 
-        /* case 1: fallthrough */
+    case 1:
+        Py_DECREF(py_selname);
+        break;
     }
 
     if (unlikely(PyList_Append(lst, entry) < 0)) { // LCOV_BR_EXCL_LINE
