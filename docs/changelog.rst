@@ -40,6 +40,9 @@ Version 13.1.1
 * Fix reference leak when converting a python :class`datetime.datetime`
   instance to an Objective-C object.
 
+* Fix reference leak in the ``__repr__`` implementation for the
+  Python representation of Objective-C structs (such as :class:`Foundation.NSRect`).
+
 Version 13.1
 ------------
 

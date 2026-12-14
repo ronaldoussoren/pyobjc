@@ -1203,7 +1203,14 @@ static PyObject* _Nullable struct_repr(PyObject* self)
     while (member->name != NULL) {
         PyObject* v;
 
-        PyUnicode_Append(&cur, PyUnicode_FromFormat(" %.100s=", member->name));
+        v = PyUnicode_FromFormat(" %.100s=", member->name);
+        if (unlikely(v == NULL)) { // LDOV_BR_EXCL_LINE
+            // LCOV_EXCL_START
+            Py_CLEAR(cur);
+            goto done;
+            // LCOV_EXCL_STOP
+        }
+        PyUnicode_Append(&cur, v);
         if (unlikely(cur == NULL)) // LCOV_BR_EXCL_LINE
             goto done;             // LCOV_EXCL_LINE
 
