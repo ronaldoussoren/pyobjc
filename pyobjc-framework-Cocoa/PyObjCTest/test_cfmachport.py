@@ -200,15 +200,10 @@ class TestMachPort(TestCase):
 
         send_mach_message(mach_port, 1, 42)
 
-        print("Before")
-        print(repr(rl))
-
         CoreFoundation.CFRunLoopRunInMode(runloop_mode, 0.5, False)
 
         CoreFoundation.CFRunLoopRemoveSource(rl, rls, runloop_mode)
 
-        print("After")
-        print(repr(rl))
         self.assertEqual(len(lst), 1)
         item = lst[0]
         self.assertIsInstance(item, tuple)
