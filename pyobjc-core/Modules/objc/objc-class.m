@@ -2379,30 +2379,11 @@ class_setattro(PyObject* self, PyObject* name, PyObject* _Nullable value)
                 method_setImplementation(curMethod, newIMP);
 
             } else {
-                /*
-                 * The Objective-C runtime documentation does not mention
-                 * if the type encoding string is copied by class_addMethods.
-                 *
-                 * Create a copy just in case it doesn't, otherwise we cannot
-                 * guarantee that the value stays alive until the process ends.
-                 *
-                 * XXX: Apple's github repo indicates that the value is copied,
-                 *      consider dropping the strdup.
-                 */
-                char* types = strdup(PyObjCSelector_Signature(value));
-                if (unlikely(types == NULL)) { // LCOV_BR_EXCL_LINE
-                    // LCOV_EXCL_START
-                    Py_DECREF(value);
-                    return -1;
-                    // LCOV_EXCL_STOP
-                }
-
                 b = class_addMethod(curClass, PyObjCSelector_GetSelector(value), newIMP,
-                                    types);
+                                    PyObjCSelector_Signature(value));
 
                 if (unlikely(!b)) { // LCOV_BR_EXCL_LINE
                     // LCOV_EXCL_START
-                    free(types);
                     Py_DECREF(value);
                     return -1;
                     // LCOV_EXCL_STOP
@@ -3822,7 +3803,7 @@ PyObjCClass_AddMethods(PyObject* classObject, PyObject** methods, Py_ssize_t met
         }
 
         objcMethod->name = PyObjCSelector_GetSelector(aMethod);
-        objcMethod->type = strdup(PyObjCSelector_Signature(aMethod));
+        objcMethod->type = PyObjCSelector_Signature(aMethod);
         if (unlikely(objcMethod->type == NULL)) { // LCOV_BR_EXCL_LINE
             goto cleanup_and_return_error;        // LCOV_EXCL_LINE
         }
