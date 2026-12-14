@@ -29,3 +29,4 @@ Important resources:
     coding-style
     wrapping
     tests-coverage
+    leak-testing
