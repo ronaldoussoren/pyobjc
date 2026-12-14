@@ -64,22 +64,25 @@ NS_ASSUME_NONNULL_BEGIN
 {
     id objects[4];
     id keys[4];
+    id result;
 
-    objects[0] = [[NSObject alloc] init];
-    objects[1] = [[NSObject alloc] init];
-    objects[2] = [[NSObject alloc] init];
-    objects[3] = [[NSObject alloc] init];
-
-    keys[0] = [[NSObject alloc] init];
-    keys[1] = [[NSObject alloc] init];
-    keys[2] = [[NSObject alloc] init];
-    keys[3] = [[NSObject alloc] init];
+    for (int i = 0; i < 4; i++) {
+        objects[i] = [[NSObject alloc] init];
+        keys[i]    = [[NSObject alloc] init];
+    }
 
     if (i == 0) {
-        return [cls dictionaryWithObjects:objects forKeys:keys count:4];
+        result = [cls dictionaryWithObjects:objects forKeys:keys count:4];
     } else {
-        return [[[cls alloc] initWithObjects:objects forKeys:keys count:4] autorelease];
+        result = [[[cls alloc] initWithObjects:objects forKeys:keys count:4] autorelease];
     }
+
+    for (int i = 0; i < 4; i++) {
+        [objects[i] release];
+        [keys[i] release];
+    }
+
+    return result;
 }
 
 + keyValue:(int)idx forObject:object key:key
