@@ -879,6 +879,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             }
 
             if (depythonify_c_value(@encode(int), args[argoffset], byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
@@ -915,6 +917,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
 
                 if (depythonify_c_value(@encode(int), args[argoffset], byref[curarg])
                     < 0) {
+                    PyMem_Free(byref[curarg]);
+                    byref[curarg] = NULL;
                     Py_DECREF(encoded);
                     return -1;
                 }
@@ -1001,6 +1005,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 *(int*)byref[curarg] = PyUnicode_ReadChar(v, 0);
 
             } else if (depythonify_c_value(@encode(int), v, byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
@@ -1036,6 +1042,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 // LCOV_EXCL_STOP
             }
             if (depythonify_c_value(&typecode, args[argoffset], byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
@@ -1080,6 +1088,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 // LCOV_EXCL_STOP
             }
             if (depythonify_c_value(&typecode, args[argoffset], byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
@@ -1114,11 +1124,14 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             }
 
             if (depythonify_c_value(&typecode, args[argoffset], byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
-            values[curarg]  = byref[curarg];
-            arglist[curarg] = PyObjCFFI_Typestr2FFI(&typecode);
+            byref_attr[curarg].token = 0;
+            values[curarg]           = byref[curarg];
+            arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
 
             argoffset++;
             curarg++;
@@ -1157,6 +1170,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                     // LCOV_EXCL_STOP
                 }
                 if (depythonify_c_value(&typecode, args[argoffset], byref[curarg]) < 0) {
+                    PyMem_Free(byref[curarg]);
+                    byref[curarg] = NULL;
                     Py_DECREF(encoded);
                     return -1;
                 }
@@ -1181,6 +1196,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 // LCOV_EXCL_STOP
             }
             if (depythonify_c_value(&typecode, args[argoffset], byref[curarg]) < 0) {
+                PyMem_Free(byref[curarg]);
+                byref[curarg] = NULL;
                 Py_DECREF(encoded);
                 return -1;
             }
@@ -1196,6 +1213,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             byref[curarg] = PyMem_Malloc(sizeof(char*));
             if (unlikely(byref[curarg] == NULL)) { // LCOV_BR_EXCL_LINE
                 // LCOV_EXCL_START
+                byref[curarg] = NULL;
                 PyErr_NoMemory();
                 Py_DECREF(encoded);
                 return -1;
@@ -1269,7 +1287,8 @@ parse_varargs_array(PyObjCMethodSignature* methinfo, PyObject* const* args, size
             return -1;                         // LCOV_EXCL_LINE
         }
         if (depythonify_c_value(argType->type, args[argoffset], byref[curarg]) < 0) {
-
+            PyMem_Free(byref[curarg]);
+            byref[curarg] = NULL;
             return -1;
         }
 
@@ -3202,9 +3221,12 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
                 arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
                 if (arglist[i] == NULL) {
+                    PyMem_Free(byref[i]);
+                    byref[i] = NULL;
                     return -1;
                 }
 
+                byref_attr[i].token = 0;
                 if (*argtype == _C_ARY_B) { // LCOV_BR_EXCL_LINE
                     values[i] = &byref[i];  // LCOV_EXCL_LINE
 

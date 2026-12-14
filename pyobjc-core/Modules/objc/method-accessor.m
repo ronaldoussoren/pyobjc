@@ -321,7 +321,6 @@ static PyObject* _Nullable make_dict(PyObject* self, int class_method)
                 Py_DECREF(v);
                 Py_DECREF(res);
                 Py_CLEAR(py_name);
-                free(methods);
                 return NULL;
                 // LCOV_EXCL_STOP
             }
