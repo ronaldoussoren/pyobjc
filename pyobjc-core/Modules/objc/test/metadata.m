@@ -24,6 +24,7 @@ use_id(id x __attribute__((__unused__)))
 }
 
 @interface OC_MetaDataTest : NSObject {
+    id arrayWithCountBuffer[1024];
 }
 
 @property(nonatomic, assign) void* context;
@@ -167,6 +168,29 @@ use_id(id x __attribute__((__unused__)))
 @end
 
 @implementation OC_MetaDataTest
+
+- (id)init
+{
+    self = [super init];
+    if (!self)
+        return nil;
+
+    for (int i = 0; i < 1024; i++) {
+        arrayWithCountBuffer[i] = nil;
+    }
+    return self;
+}
+
+- (void)dealloc
+{
+    for (int i = 0; i < 1024; i++) {
+        if (arrayWithCountBuffer[i] != nil) {
+            [arrayWithCountBuffer[i] release];
+            arrayWithCountBuffer[i] = nil;
+        }
+    }
+    [super dealloc];
+}
 
 + (id)newWithDummyInt:(int)dummy __attribute__((__unused__))
 {
@@ -1660,11 +1684,19 @@ func(void)
 }
 - (id*)arrayWithCount:(int)count of:(Class)class
 {
-    static id buffer[1024];
     for (int i = 0; i < count; i++) {
-        buffer[i] = [[class alloc] init];
+        @try {
+            arrayWithCountBuffer[i] = [[class alloc] init];
+        } @catch (NSException* exc) {
+            for (int j = 0; j < i; j++) {
+                [arrayWithCountBuffer[j] release];
+                arrayWithCountBuffer[j] = nil;
+            }
+
+            @throw exc;
+        }
     }
-    return buffer;
+    return arrayWithCountBuffer;
 }
 
 - (NSString* _Nullable)makeString:(const char*)value

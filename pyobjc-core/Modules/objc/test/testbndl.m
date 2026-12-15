@@ -1878,6 +1878,16 @@ struct float_values {
     return self;
 }
 
+- (void)dealloc
+{
+    [directHead release];
+    directHead = nil;
+    [indirectHead release];
+    indirectHead = nil;
+
+    [super dealloc];
+}
+
 - (PyObjCTest_KVBaseClass*)indirectHead
 {
     return indirectHead;

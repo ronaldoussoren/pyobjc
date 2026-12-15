@@ -34,6 +34,15 @@
     return self;
 }
 
+- (void)dealloc
+{
+    if (value) {
+        [value release];
+        value = nil;
+    }
+    [super dealloc];
+}
+
 + (instancetype)valueWithAddress:(NSObject*)address
 {
     OC_GenericNew* value = [[OC_GenericNew alloc] init];

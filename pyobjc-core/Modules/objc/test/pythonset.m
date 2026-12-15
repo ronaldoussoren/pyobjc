@@ -73,8 +73,13 @@ typedef unsigned int NSUInteger;
 + (BOOL)set:(NSSet*)set containsInstanceOf:(Class)cls
 {
     id   anObject = [[cls alloc] init];
-    BOOL result   = [set containsObject:anObject];
-    [anObject release];
+    BOOL result;
+
+    @try {
+        result = [set containsObject:anObject];
+    } @finally {
+        [anObject release];
+    }
     return result;
 }
 
@@ -131,8 +136,12 @@ typedef unsigned int NSUInteger;
 + (id)set:(NSSet*)set memberInstanceOf:(Class)cls
 {
     id anObject = [[cls alloc] init];
-    id result   = [set member:anObject];
-    [anObject release];
+    id result;
+    @try {
+        result = [set member:anObject];
+    } @finally {
+        [anObject release];
+    }
     return result;
 }
 
@@ -176,8 +185,11 @@ typedef unsigned int NSUInteger;
 + (void)set:(NSMutableSet*)set addInstanceOf:(Class)cls
 {
     id anObject = [[cls alloc] init];
-    [set addObject:anObject];
-    [anObject release];
+    @try {
+        [set addObject:anObject];
+    } @finally {
+        [anObject release];
+    }
 }
 
 + (void)set:(NSMutableSet*)set addObjectsFromArray:(NSArray*)anArray
@@ -213,8 +225,11 @@ typedef unsigned int NSUInteger;
 + (void)set:(NSMutableSet*)set removeInstanceOf:(Class)cls
 {
     id anObject = [[cls alloc] init];
-    [set removeObject:anObject];
-    [anObject release];
+    @try {
+        [set removeObject:anObject];
+    } @finally {
+        [anObject release];
+    }
 }
 
 + (void)set:(NSMutableSet*)set setSet:(NSSet*)otherSet

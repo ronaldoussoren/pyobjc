@@ -207,8 +207,13 @@ struct objectvaluearray {
 {
     NSObject* value = [[OC_NoPythonRepresentation alloc] initAllowPython:NO];
 
-    NSComparisonResult result = [object compare:value];
-    [value release];
+    NSComparisonResult result;
+
+    @try {
+        result = [object compare:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 

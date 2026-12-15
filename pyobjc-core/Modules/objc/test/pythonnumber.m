@@ -61,9 +61,14 @@
 
 + (NSComparisonResult)compareA:(NSNumber*)a instanceOf:(Class)b
 {
-    id                 value  = [[b alloc] init];
-    NSComparisonResult result = [a compare:value];
-    [value release];
+    id                 value = [[b alloc] init];
+    NSComparisonResult result;
+
+    @try {
+        result = [a compare:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
@@ -173,9 +178,14 @@
 }
 + (bool)number:(NSNumber*)a isEqualToInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isEqualTo:value];
-    [value release];
+    id   value = [[b alloc] init];
+    BOOL result;
+
+    @try {
+        result = [a isEqualTo:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
@@ -185,9 +195,14 @@
 }
 + (BOOL)number:(NSNumber*)a isNotEqualToInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isNotEqualTo:value];
-    [value release];
+    id   value = [[b alloc] init];
+    BOOL result;
+
+    @try {
+        result = [a isNotEqualTo:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
@@ -197,9 +212,14 @@
 }
 + (BOOL)number:(NSNumber*)a isGreaterThanInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isGreaterThan:value];
-    [value release];
+    id   value = [[b alloc] init];
+    BOOL result;
+
+    @try {
+        result = [a isGreaterThan:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
@@ -209,9 +229,14 @@
 }
 + (BOOL)number:(NSNumber*)a isGreaterThanOrEqualToInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isGreaterThanOrEqualTo:value];
-    [value release];
+    id   value = [[b alloc] init];
+    BOOL result;
+
+    @try {
+        result = [a isGreaterThanOrEqualTo:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
@@ -225,11 +250,9 @@
     id   value = [[b alloc] init];
     @try {
         result = [a isLessThan:value];
-    } @catch (NSException* exc) {
+    } @finally {
         [value release];
-        @throw exc;
     }
-    [value release];
     return result;
 }
 
@@ -239,9 +262,14 @@
 }
 + (BOOL)number:(NSNumber*)a isLessThanOrEqualToInstanceOf:(Class)b
 {
-    id   value  = [[b alloc] init];
-    BOOL result = [a isLessThanOrEqualTo:value];
-    [value release];
+    id   value = [[b alloc] init];
+    BOOL result;
+
+    @try {
+        result = [a isLessThanOrEqualTo:value];
+    } @finally {
+        [value release];
+    }
     return result;
 }
 
