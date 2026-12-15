@@ -600,6 +600,7 @@ class oc_build_ext(build_ext.build_ext):
             "Path to the SDK to use (can also be set using ${SDKROOT})",
         ),
         ("no-lto", None, "Disable LTO"),
+        ("no-optimize", None, "Do not use -O3"),
         ("no-warnings-as-errors", None, "Don't treat compiler errors as warnings"),
     ]
 
@@ -608,6 +609,7 @@ class oc_build_ext(build_ext.build_ext):
         self.deployment_target = None
         self.sdk_root = None
         self.no_lto = False
+        self.no_optimize = False
         self.no_warnings_as_errors = False
 
     def finalize_options(self):
@@ -619,10 +621,17 @@ class oc_build_ext(build_ext.build_ext):
             for var in CFLAGS, EXT_CFLAGS, OBJC_LDFLAGS, EXT_LDFLAGS:
                 to_remove = []
                 for idx, val in enumerate(var):
-                    if val == "-O3" or val.startswith("-flto"):
+                    if val.startswith("-flto"):
                         to_remove.append(idx)
                 for idx in to_remove[::-1]:
                     del var[idx]
+
+        if self.no_optimize:
+            for var in CFLAGS, EXT_CFLAGS, OBJC_LDFLAGS, EXT_LDFLAGS:
+                to_remove = []
+                for idx, val in enumerate(var):
+                    if val == "-O3":
+                        var[idx] = "-O0"
 
         if self.no_warnings_as_errors:
             CFLAGS.remove("-Werror")
