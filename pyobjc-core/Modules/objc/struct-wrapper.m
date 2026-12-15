@@ -1211,6 +1211,7 @@ static PyObject* _Nullable struct_repr(PyObject* self)
             // LCOV_EXCL_STOP
         }
         PyUnicode_Append(&cur, v);
+        Py_CLEAR(v);
         if (unlikely(cur == NULL)) // LCOV_BR_EXCL_LINE
             goto done;             // LCOV_EXCL_LINE
 
