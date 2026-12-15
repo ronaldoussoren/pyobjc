@@ -70,17 +70,21 @@ class TestFromC(TestCase):
         self.assertHasAttr(FooHandle, "delete")
 
         f = FooHandle.create(42)
-        self.assertIsInstance(f, FooHandle)
-        self.assertEqual(f.get(), 42)
+        try:
+            self.assertIsInstance(f, FooHandle)
+            self.assertEqual(f.get(), 42)
 
-        f.set(f.get() + 20)
-        self.assertEqual(f.get(), 62)
+            f.set(f.get() + 20)
+            self.assertEqual(f.get(), 62)
 
-        FooHandle.__int__ = lambda self: self.get()
-        FooHandle.__getitem__ = lambda self, x: self.get() * x
+            FooHandle.__int__ = lambda self: self.get()
+            FooHandle.__getitem__ = lambda self, x: self.get() * x
 
-        self.assertEqual(int(f), 62)
-        self.assertEqual(f[4], 4 * 62)
+            self.assertEqual(int(f), 62)
+            self.assertEqual(f[4], 4 * 62)
+
+        finally:
+            f.delete()
 
     def testBasic(self):
         f = OC_OpaqueTest.createFoo_(99)
@@ -124,8 +128,11 @@ class TestFromC(TestCase):
     def test_sizeof(self):
         # XXX: Test is suboptimal, but code looks ok...
         f = OC_OpaqueTest.createFoo_(99)
-        self.assertIsInstance(f, FooHandle)
-        self.assertIsInstance(f.__sizeof__(), int)
+        try:
+            self.assertIsInstance(f, FooHandle)
+            self.assertIsInstance(f.__sizeof__(), int)
+        finally:
+            OC_OpaqueTest.deleteFoo_(f)
 
     def test_invalid_creation(self):
         with self.assertRaisesRegex(
@@ -160,18 +167,24 @@ class TestFromC(TestCase):
             FooHandle(c_void_p=Pointer())
 
         f = OC_OpaqueTest.createFoo_(99)
-        with self.assertRaisesRegex(
-            TypeError, "pass 'cobject' or 'c_void_p', not both"
-        ):
-            FooHandle(cobject=f.__cobject__(), c_void_p=f.__c_void_p__())
+        try:
+            with self.assertRaisesRegex(
+                TypeError, "pass 'cobject' or 'c_void_p', not both"
+            ):
+                FooHandle(cobject=f.__cobject__(), c_void_p=f.__c_void_p__())
 
-        with self.assertRaisesRegex(TypeError, "Cannot create objc.FooHandle objects"):
-            FooHandle()
+            with self.assertRaisesRegex(
+                TypeError, "Cannot create objc.FooHandle objects"
+            ):
+                FooHandle()
 
-        with self.assertRaisesRegex(
-            ValueError, "PyCapsule_GetPointer called with incorrect name"
-        ):
-            FooHandle(cobject=objc.__C_API__)
+            with self.assertRaisesRegex(
+                ValueError, "PyCapsule_GetPointer called with incorrect name"
+            ):
+                FooHandle(cobject=objc.__C_API__)
+
+        finally:
+            OC_OpaqueTest.deleteFoo_(f)
 
     def test_too_long_name(self):
         with self.assertRaisesRegex(ValueError, "dotless name is too long"):
@@ -190,8 +203,12 @@ class TestFromC(TestCase):
     def test_traverse(self):
         # XXX: Need to investigate how to trigger a traverse call
         f = OC_OpaqueTest.createFoo_(99)
-        r = traverse(f)
-        if sys.version_info[:2] < (3, 9):
-            self.assertEqual(r, [])
-        else:
-            self.assertEqual(r, [type(f)])
+        try:
+            r = traverse(f)
+            if sys.version_info[:2] < (3, 9):
+                self.assertEqual(r, [])
+            else:
+                self.assertEqual(r, [type(f)])
+
+        finally:
+            OC_OpaqueTest.deleteFoo_(f)
