@@ -415,22 +415,32 @@ decimal_richcompare(PyObject* self, PyObject* other, int type)
     int                r = decimal_coerce_compare(&self, &other);
     if (r == 1) {
         PyErr_Clear();
+        Py_INCREF(self);
+        Py_INCREF(other);
     }
 
     if (!Decimal_Check(other)) {
         if (type == Py_EQ) {
+            Py_CLEAR(self);
+            Py_CLEAR(other);
             Py_RETURN_FALSE;
 
         } else if (type == Py_NE) {
+            Py_CLEAR(self);
+            Py_CLEAR(other);
             Py_RETURN_TRUE;
         }
 
         PyErr_Format(PyExc_TypeError, "Cannot compare NSDecimal and %s",
                      other->ob_type->tp_name);
+        Py_CLEAR(self);
+        Py_CLEAR(other);
         return NULL;
     }
 
     res = NSDecimalCompare(&Decimal_Value(self), &Decimal_Value(other));
+    Py_CLEAR(self);
+    Py_CLEAR(other);
 
     switch (type) { // LCOV_BR_EXCL_LINE
     case Py_LT:
@@ -551,6 +561,8 @@ static PyObject* _Nullable decimal_result_to_python(NSCalculationError status,
                                                                                          \
         err = nsdecimal_function(&result, &Decimal_Value(left), &Decimal_Value(right),   \
                                  NSRoundPlain);                                          \
+        Py_CLEAR(left);                                                                  \
+        Py_CLEAR(right);                                                                 \
         return decimal_result_to_python(err, &result, false);                            \
     }
 
@@ -569,6 +581,8 @@ decimal_floordivide(PyObject* left, PyObject* right)
 
     err = NSDecimalDivide(&result, &Decimal_Value(left), &Decimal_Value(right),
                           NSRoundPlain);
+    Py_CLEAR(left);
+    Py_CLEAR(right);
     return decimal_result_to_python(err, &result, true);
 }
 
@@ -727,8 +741,11 @@ decimal_coerce_compare(PyObject** l, PyObject** r)
             return 1;                                             // LCOV_EXCL_LINE
         }
         *r = Decimal_New(&tmp);
+        Py_INCREF(*l);
+        return 0;
+    } else {
+        return decimal_coerce(l, r);
     }
-    return decimal_coerce(l, r);
 }
 
 static PyObject*

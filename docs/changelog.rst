@@ -43,6 +43,9 @@ Version 13.1.1
 * Fix reference leak in the ``__repr__`` implementation for the
   Python representation of Objective-C structs (such as :class:`Foundation.NSRect`).
 
+* Fix reference leak when implicitly coercing a value to :class:`objc.NSDecimal`
+  (comparing, numeric operations).
+
 Version 13.1
 ------------
 
