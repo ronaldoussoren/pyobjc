@@ -3385,6 +3385,7 @@ PyObject* _Nullable PyObjCClass_ListProperties(PyObject* aClass)
                     goto error;
                     // LCOV_EXCL_STOP
                 }
+                Py_CLEAR(v);
                 break;
 
             case 'S':
@@ -3414,6 +3415,7 @@ PyObject* _Nullable PyObjCClass_ListProperties(PyObject* aClass)
                     goto error;
                     // LCOV_EXCL_STOP
                 }
+                Py_CLEAR(v);
 
                 break;
             case 'V':
