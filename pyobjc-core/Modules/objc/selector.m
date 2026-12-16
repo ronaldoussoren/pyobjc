@@ -1398,10 +1398,12 @@ static SEL _Nullable pysel_default_selector(PyObject* callable)
     if (PyUnicode_Check(name)) {
         PyObject* bytes = PyUnicode_AsEncodedString(name, NULL, NULL);
         if (bytes == NULL) {
+            Py_CLEAR(name);
             return NULL;
         }
         strncpy(buf, PyBytes_AS_STRING(bytes), sizeof(buf) - 1);
         Py_DECREF(bytes);
+        Py_CLEAR(name);
 
     } else {
         /* The name of built-in callables is always a unicode string */
