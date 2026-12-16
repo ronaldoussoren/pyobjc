@@ -2457,8 +2457,11 @@ struct sumfields {
 {
     @autoreleasepool {
         NSObject* value = [[cls alloc] init];
-        [object performAction:value];
-        [value release];
+        @try {
+            [object performAction:value];
+        } @finally {
+            [value release];
+        }
     }
 }
 
