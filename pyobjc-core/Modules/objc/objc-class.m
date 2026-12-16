@@ -1091,8 +1091,7 @@ static PyObject* _Nullable class_new(PyTypeObject* type __attribute__((__unused_
         metatype = Py_TYPE(PyObjC_NSCFTypeClass);
         Py_INCREF(metatype);
     }
-    Py_DECREF(metadict);
-    metadict = NULL;
+    Py_CLEAR(metadict);
 
     /* call super-class implementation */
     args = Py_BuildValue("(sOO)", name, real_bases, dict);
@@ -3848,10 +3847,8 @@ PyObjCClass_AddMethods(PyObject* classObject, PyObject** methods, Py_ssize_t met
         }
         Py_CLEAR(hidden);
 
-        Py_DECREF(name);
-        name = NULL;
-        Py_DECREF(aMethod);
-        aMethod = NULL;
+        Py_CLEAR(name);
+        Py_CLEAR(aMethod);
 
         if (unlikely(r == -1)) {           // LCOV_BR_EXCL_LINE
             goto cleanup_and_return_error; // LCOV_EXCL_LINE
@@ -3883,17 +3880,15 @@ PyObjCClass_AddMethods(PyObject* classObject, PyObject** methods, Py_ssize_t met
         goto cleanup_and_return_error; // LCOV_EXCL_LINE
 
     Py_DECREF(protocols);
-    Py_DECREF(extraDict);
-    extraDict = NULL;
-    Py_DECREF(metaDict);
-    metaDict = NULL;
+    Py_CLEAR(extraDict);
+    Py_CLEAR(metaDict);
 
     return 0;
 
 cleanup_and_return_error:
-    Py_XDECREF(protocols);
-    Py_XDECREF(metaDict);
-    Py_XDECREF(extraDict);
+    Py_CLEAR(protocols);
+    Py_CLEAR(metaDict);
+    Py_CLEAR(extraDict);
     if (methodsToAdd) {
         /* XXX: This should also clear entries */
         PyMem_Free(methodsToAdd);
