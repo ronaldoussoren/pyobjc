@@ -90,6 +90,8 @@ c-coverage:
 #-arch -x86_64 build/cov-env/bin/python3 setup.py test -v
 
 leaks:
+	rm -rf build dist
+	python setup.py build_ext --inplace --no-optimize --no-lto
 	env PYTHONMALLOC=malloc MallocStackLogging=1 python -Xdev setup.py test --leaks
 
 
