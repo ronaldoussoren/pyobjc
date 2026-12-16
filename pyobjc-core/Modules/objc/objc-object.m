@@ -99,8 +99,6 @@ static PyObject* _Nullable object_repr(PyObject* _self)
     /* Try to call the method 'description', which is the ObjC
      * equivalent of __repr__. If that fails we'll fall back to
      * the default repr.
-     * Don't call 'description' for uninitialized objects, that
-     * is undefined behaviour and will crash the interpreter sometimes.
      *
      * Free threaded: the UNINITIALIZED flags is never re-set once cleared.
      */
@@ -110,7 +108,7 @@ static PyObject* _Nullable object_repr(PyObject* _self)
     if (res == NULL) {
         PyErr_Clear();
     } else if (res == Py_None) {
-        Py_DECREF(res);
+        Py_CLEAR(res);
     } else {
         return res;
     }
