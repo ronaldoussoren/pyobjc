@@ -125,12 +125,14 @@ static PyObject* _Nullable proto_new(PyTypeObject* type __attribute__((__unused_
                 PyErr_SetString(PyExc_TypeError,
                                 "Selectors is not a list of objc.selector instances");
                 Py_DECREF(supers);
+                Py_DECREF(selectors);
                 return NULL;
             }
             if (!PyObjCPythonSelector_Check(PyTuple_GET_ITEM(sel, 1))) {
                 PyErr_SetString(PyExc_TypeError,
                                 "Selectors is not a list of objc.selector instances");
                 Py_DECREF(supers);
+                Py_DECREF(selectors);
                 return NULL;
             }
 
@@ -138,6 +140,7 @@ static PyObject* _Nullable proto_new(PyTypeObject* type __attribute__((__unused_
             PyErr_SetString(PyExc_TypeError,
                             "Selectors is not a list of objc.selector instances");
             Py_DECREF(supers);
+            Py_DECREF(selectors);
             return NULL;
         }
     }
