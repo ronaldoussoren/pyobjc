@@ -12,6 +12,7 @@ To change this file:
 __all__ = ("setup", "Extension", "Command")
 
 import importlib
+import gc
 import os
 import plistlib
 import re
@@ -251,6 +252,10 @@ class oc_test(Command):
             self.remove_from_sys_path()
 
             if self.leaks:
+                gc.collect()
+                gc.collect()
+                if hasattr(sys, "_clear_internal_caches"):
+                    sys._clear_internal_caches()
                 subprocess.run(["leaks", str(os.getpid())])
                 # subprocess.run(["heap", str(os.getpid())])
 
