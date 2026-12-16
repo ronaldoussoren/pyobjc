@@ -884,8 +884,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 Py_DECREF(encoded);
                 return -1;
             }
-            values[curarg]  = byref[curarg];
-            arglist[curarg] = PyObjCFFI_Typestr2FFI(@encode(int));
+            values[curarg]           = byref[curarg];
+            arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(int));
+            byref_attr[curarg].token = 0;
 
             argoffset++;
             curarg++;
@@ -922,8 +923,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                     Py_DECREF(encoded);
                     return -1;
                 }
-                values[curarg]  = byref[curarg];
-                arglist[curarg] = PyObjCFFI_Typestr2FFI(@encode(int));
+                values[curarg]           = byref[curarg];
+                arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(int));
+                byref_attr[curarg].token = 0;
                 argoffset++;
                 curarg++;
             } else {
@@ -999,6 +1001,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
 
                 if (PyUnicode_GetLength(v) != 1) {
                     PyErr_SetString(PyExc_ValueError, "Expecting string of length 1");
+                    PyMem_Free(byref[curarg]);
+                    byref[curarg] = NULL;
                     Py_DECREF(encoded);
                     return -1;
                 }
@@ -1011,7 +1015,8 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 return -1;
             }
 
-            values[curarg] = byref[curarg];
+            values[curarg]           = byref[curarg];
+            byref_attr[curarg].token = 0;
 
             argoffset++;
             curarg++;
@@ -1047,8 +1052,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 Py_DECREF(encoded);
                 return -1;
             }
-            values[curarg]  = byref[curarg];
-            arglist[curarg] = PyObjCFFI_Typestr2FFI(&typecode);
+            values[curarg]           = byref[curarg];
+            arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
+            byref_attr[curarg].token = 0;
 
             argoffset++;
             curarg++;
@@ -1093,8 +1099,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 Py_DECREF(encoded);
                 return -1;
             }
-            values[curarg]  = byref[curarg];
-            arglist[curarg] = PyObjCFFI_Typestr2FFI(&typecode);
+            values[curarg]           = byref[curarg];
+            arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
+            byref_attr[curarg].token = 0;
 
             argoffset++;
             curarg++;
@@ -1155,8 +1162,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                     return -1;
                     // LCOV_EXCL_STOP
                 }
-                arglist[curarg] = PyObjCFFI_Typestr2FFI(@encode(wchar_t*));
-                values[curarg]  = byref + curarg;
+                byref_attr[curarg].token = 0;
+                arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(wchar_t*));
+                values[curarg]           = byref + curarg;
 
             } else {
                 /* char */
@@ -1175,8 +1183,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                     Py_DECREF(encoded);
                     return -1;
                 }
-                arglist[curarg] = PyObjCFFI_Typestr2FFI(&typecode);
-                values[curarg]  = byref[curarg];
+                byref_attr[curarg].token = 0;
+                arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
+                values[curarg]           = byref[curarg];
             }
 
             argoffset++;
@@ -1201,8 +1210,9 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 Py_DECREF(encoded);
                 return -1;
             }
-            values[curarg]  = byref[curarg];
-            arglist[curarg] = PyObjCFFI_Typestr2FFI(&typecode);
+            byref_attr[curarg].token = 0;
+            values[curarg]           = byref[curarg];
+            arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
 
             argoffset++;
             curarg++;
@@ -1220,6 +1230,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 // LCOV_EXCL_STOP
             }
             *((char**)byref[curarg]) = (char*)(args[argoffset]);
+            byref_attr[curarg].token = 0;
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(void*));
 
