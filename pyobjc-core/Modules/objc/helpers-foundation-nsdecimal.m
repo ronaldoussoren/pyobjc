@@ -885,6 +885,8 @@ static PyObject* _Nullable call_NSDecimalNumber_initWithDecimal_(
             super.super_class = PyObjCSelector_GetClass(method); // LCOV_BR_EXCL_LINE
             super.receiver    = PyObjCObject_GetObject(self);    // LCOV_BR_EXCL_LINE
 
+            [super.receiver retain];
+
             res = ((id (*)(struct objc_super*, SEL,         // LCOV_BR_EXCL_LINE
                            NSDecimal))objc_msgSendSuper)(   // LCOV_BR_EXCL_LINE
                 &super, PyObjCSelector_GetSelector(method), // LCOV_BR_EXCL_LINE
@@ -903,7 +905,9 @@ static PyObject* _Nullable call_NSDecimalNumber_initWithDecimal_(
         return NULL;                                // LCOV_EXCL_LINE
     }
 
-    return id_to_python(res);
+    PyObject* rv = id_to_python(res);
+    [res release]; // init result is owned by caller
+    return rv;
 }
 
 static PyObject* _Nullable call_NSDecimalNumber_decimalValue(PyObject*        method,
