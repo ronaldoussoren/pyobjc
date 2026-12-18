@@ -1085,33 +1085,6 @@ static PyObject* _Nullable createStructType(PyObject* self __attribute__((__unus
         return NULL;
     }
 
-    name = PyObjCUtil_Strdup(name);
-    if (unlikely(name == NULL)) { // LCOV_BR_EXCL_LINE
-        // LCOV_EXCL_START
-        PyErr_NoMemory();
-        return NULL;
-        // LCOV_EXCL_STOP
-    }
-    typestr = PyObjCUtil_Strdup(typestr);
-    if (unlikely(typestr == NULL)) { // LCOV_BR_EXCL_LINE
-        // LCOV_EXCL_START
-        PyMem_Free(name);
-        PyErr_NoMemory();
-        return NULL;
-        // LCOV_EXCL_STOP
-    }
-    if (docstr) {
-        docstr = PyObjCUtil_Strdup(docstr);
-        if (unlikely(docstr == NULL)) { // LCOV_BR_EXCL_LINE
-            // LCOV_EXCL_START
-            PyMem_Free(name);
-            PyMem_Free(typestr);
-            PyErr_NoMemory();
-            return NULL;
-            // LCOV_EXCL_STOP
-        }
-    }
-
     if (pyfieldnames != Py_None) {
         pyfieldnames = PyObjCSequence_Tuple(pyfieldnames,
                                             "fieldnames must be a sequence of strings");
@@ -1159,20 +1132,17 @@ static PyObject* _Nullable createStructType(PyObject* self __attribute__((__unus
 
     retval = PyObjC_RegisterStructType(typestr, name, docstr, field_count,
                                        (const char**)fieldnames, pack);
-    if (retval == NULL)
-        goto error_cleanup;
+    if (fieldnames != NULL) {
+        for (int i = 0; i < field_count; i++) {
+            PyMem_Free(fieldnames[i]);
+        }
+        PyMem_Free(fieldnames);
+    }
     Py_DECREF(pyfieldnames);
 
     return retval;
 
 error_cleanup:
-    if (name)
-        PyMem_Free(name);
-    if (typestr)
-        PyMem_Free(typestr);
-    if (docstr)
-        PyMem_Free(docstr);
-
     if (fieldnames) {
         for (i = 0; i < PyTuple_GET_SIZE(pyfieldnames); i++) {
             if (fieldnames[i])

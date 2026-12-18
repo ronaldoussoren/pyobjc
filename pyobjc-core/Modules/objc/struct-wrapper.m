@@ -1278,27 +1278,52 @@ static struct StructTypeObject StructTemplate_Type = {
     .pack = -1};
 
 static PyObject* _Nullable PyObjC_MakeStructType(
-    const char* name, const char* _Nullable doc, Py_ssize_t numFields,
+    const char* _name, const char* _Nullable _doc, Py_ssize_t numFields,
     const char* _Nonnull* _Nonnull fieldnames, const char* typestr, Py_ssize_t pack)
 {
     struct StructTypeObject* result;
     PyMemberDef*             members;
     PyObject*                fields;
     Py_ssize_t               i;
+    char*                    name;
+    char*                    doc = NULL;
 
     if (*typestr != _C_STRUCT_B) {
         PyErr_SetString(PyExc_ValueError, "invalid signature: not a struct encoding");
         return NULL;
     }
 
+    name = PyObjCUtil_Strdup(_name);
+    if (name == NULL) { // LCOV_BR_EXCL_LINE
+        return NULL;    // LCOV_EXCL_LINE
+    }
+
+    if (_doc != NULL) {
+        doc = PyObjCUtil_Strdup(_doc);
+        if (name == NULL) { // LCOV_BR_EXCL_LINE
+            // LCOV_EXCL_START
+            PyMem_Free(name);
+            return NULL;
+            // LCOV_EXCL_STOP
+        }
+    }
+
     fields = PyTuple_New(numFields);
     if (unlikely(fields == NULL)) { // LCOV_BR_EXCL_LINE
-        return NULL;                // LCOV_EXCL_LINE
+        // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
+        return NULL;
+        // LCOV_EXCL_STOP
     }
 
     members = PyMem_Malloc(sizeof(PyMemberDef) * (numFields + 1));
     if (unlikely(members == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
         Py_DECREF(fields);
         PyErr_NoMemory();
         return NULL;
@@ -1309,6 +1334,9 @@ static PyObject* _Nullable PyObjC_MakeStructType(
         PyObject* nm = PyUnicode_FromString(fieldnames[i]);
         if (unlikely(nm == NULL)) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
+            PyMem_Free(name);
+            if (doc != NULL)
+                PyMem_Free(doc);
             Py_DECREF(fields);
             PyMem_Free(members);
             return NULL;
@@ -1316,8 +1344,21 @@ static PyObject* _Nullable PyObjC_MakeStructType(
         }
 
         PyTuple_SET_ITEM(fields, i, nm);
-        nm                = NULL;
-        members[i].name   = (char*)fieldnames[i];
+        nm              = NULL;
+        members[i].name = PyObjCUtil_Strdup(fieldnames[i]);
+        if (members[i].name == NULL) { // LCOV_BR_EXCL_LINE
+            // LCOV_EXCL_START
+            PyMem_Free(name);
+            if (doc != NULL)
+                PyMem_Free(doc);
+            for (int j = 0; j < i; j++) {
+                PyMem_Free((void*)members[j].name);
+            }
+            Py_DECREF(fields);
+            PyMem_Free(members);
+            return NULL;
+            // LCOV_EXCL_STOP
+        }
         members[i].type   = T_OBJECT;
         members[i].offset = sizeof(PyObject) + i * sizeof(PyObject*);
         members[i].flags  = 0; /* A read-write field */
@@ -1328,7 +1369,13 @@ static PyObject* _Nullable PyObjC_MakeStructType(
     result = PyMem_Malloc(sizeof(struct StructTypeObject));
     if (unlikely(result == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
         Py_DECREF(fields);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         PyErr_NoMemory();
         return NULL;
@@ -1342,7 +1389,13 @@ static PyObject* _Nullable PyObjC_MakeStructType(
 
     if (unlikely(result->base.tp_dict == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
         Py_DECREF(fields);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         PyMem_Free(result);
         return NULL;
@@ -1356,7 +1409,13 @@ static PyObject* _Nullable PyObjC_MakeStructType(
                      result->base.tp_dict, PyObjCNM__fields, fields)
                  == -1)) {
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
         Py_DECREF(fields);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         PyMem_Free(result);
         return NULL;
@@ -1367,7 +1426,13 @@ static PyObject* _Nullable PyObjC_MakeStructType(
                      result->base.tp_dict, PyObjCNM___match_args__, fields)
                  == -1)) {
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
         Py_DECREF(fields);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         PyMem_Free(result);
         return NULL;
@@ -1379,6 +1444,12 @@ static PyObject* _Nullable PyObjC_MakeStructType(
     result->base.tp_init = make_init(typestr);
     if (unlikely(result->base.tp_init == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(name);
+        if (doc != NULL)
+            PyMem_Free(doc);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         PyMem_Free(result);
         return NULL;
@@ -1393,6 +1464,9 @@ static PyObject* _Nullable PyObjC_MakeStructType(
     if (unlikely(PyType_Ready((PyTypeObject*)result) == -1)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
         PyMem_Free(result);
+        for (i = 0; i < numFields; i++) {
+            PyMem_Free((void*)members[i].name);
+        }
         PyMem_Free(members);
         return NULL;
         // LCOV_EXCL_STOP
@@ -1554,7 +1628,7 @@ PyObject* _Nullable PyObjC_CreateRegisteredStruct(
     return result;
 }
 
-PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char* name,
+PyObject* _Nullable PyObjC_RegisterStructType(const char* _signature, const char* name,
                                               const char* _Nullable doc,
                                               Py_ssize_t numFields,
                                               const char* _Nonnull* _Nullable fieldnames,
@@ -1564,10 +1638,11 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
     PyObject* v;
     int       r;
     int       freeNames = 0;
+    char*     signature;
 
     if (numFields == -1) {
         /* Don't use fieldnames, but extract the names from the type signature. */
-        const char* sigcur = signature;
+        const char* sigcur = _signature;
         const char* fieldstart;
         char*       sigtmp;
 
@@ -1636,6 +1711,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
                 assert(end != NULL);
 
                 fieldnames[numFields] = PyMem_Malloc(end - sigcur + 1);
+                /* XXX: error handling */
                 memcpy((char*)fieldnames[numFields], sigcur, end - sigcur);
                 ((char*)fieldnames[numFields])[end - sigcur] = '\0';
                 sigcur                                       = end + 1;
@@ -1651,19 +1727,27 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
          * The signature string still contains embedded field names,
          * remove those.
          */
-        sigtmp = PyMem_Malloc(strlen(signature) + 20);
+        sigtmp = PyMem_Malloc(strlen(_signature) + 20);
         if (unlikely(sigtmp == NULL)) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
+            for (int i = 0; i < numFields; i++) {
+                PyMem_Free((char*)fieldnames[i]);
+            }
+            PyMem_Free(fieldnames);
             PyErr_NoMemory();
             return NULL;
             // LCOV_EXCL_STOP
         }
         if (unlikely( // LCOV_BR_EXCL_LINE
-                PyObjCRT_RemoveFieldNames(sigtmp, signature) == NULL)) {
+                PyObjCRT_RemoveFieldNames(sigtmp, _signature) == NULL)) {
             /* This should never fail, we've just scanned the field
              * names and would have found any problems.
              */
             // LCOV_EXCL_START
+            for (int i = 0; i < numFields; i++) {
+                PyMem_Free((char*)fieldnames[i]);
+            }
+            PyMem_Free(fieldnames);
             PyMem_Free(sigtmp);
             return NULL;
             // LCOV_EXCL_STOP
@@ -1671,32 +1755,28 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
         signature = sigtmp;
     } else {
         assert(fieldnames);
+        signature = PyObjCUtil_Strdup(_signature);
+        if (signature == NULL) { // LCOV_BR_EXCL_LINE
+            return NULL;         // LCOV_EXCL_LINE
+        }
     }
 
     structType = PyObjC_MakeStructType(name, doc, numFields, fieldnames, signature, pack);
+    if (freeNames) {
+        for (int i = 0; i < numFields; i++) {
+            PyMem_Free((char*)fieldnames[i]);
+        }
+        PyMem_Free(fieldnames);
+    }
     if (structType == NULL) {
-        if (unlikely(freeNames)) { // LCOV_BR_EXCL_LINE
-            /* This should never happen unless the system
-             * runs out of memory.  The other failure reasons
-             * are related to an invalid signature, and that
-             * has already been checked when building "fieldnames"
-             */
-
-            // LCOV_EXCL_START
-            int i;
-            PyMem_Free((char*)signature);
-            for (i = 0; i < numFields; i++) {
-                PyMem_Free((char*)fieldnames[i]);
-            }
-            PyMem_Free(fieldnames);
-            // LCOV_EXCL_STOP
-        } // LCOV_EXCL_LINE
+        PyMem_Free((char*)signature);
         return NULL;
     }
 
     v = PyBytes_FromString(signature);
     if (unlikely(v == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(signature);
         Py_DECREF(structType);
         return NULL;
         // LCOV_EXCL_STOP
@@ -1706,6 +1786,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
     Py_DECREF(v);
     if (unlikely(r == -1)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(signature);
         Py_DECREF(structType);
         return NULL;
         // LCOV_EXCL_STOP
@@ -1718,6 +1799,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
         v = PyLong_FromLong(pack);
         if (unlikely(v == NULL)) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
+            PyMem_Free(signature);
             Py_DECREF(structType);
             return NULL;
             // LCOV_EXCL_STOP
@@ -1727,6 +1809,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
         Py_DECREF(v);
         if (unlikely(r == -1)) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
+            PyMem_Free(signature);
             Py_DECREF(structType);
             return NULL;
             // LCOV_EXCL_STOP
@@ -1753,6 +1836,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
          * deallocate the type
          */
         // LCOV_EXCL_START
+        PyMem_Free(signature);
         Py_DECREF(py_signature);
         structType = NULL;
         goto exit;
@@ -1767,6 +1851,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
          * call should never fail.
          */
         // LCOV_EXCL_START
+        PyMem_Free(signature);
         structType = NULL;
         goto exit;
         // LCOV_EXCL_STOP
@@ -1777,6 +1862,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
         /* This leaks some memory, but we cannot safely
          * deallocate the type
          */
+        PyMem_Free(signature);
         structType = NULL; // LCOV_EXCL_LINE
         goto exit;         // LCOV_EXCL_LINE
     }
@@ -1784,6 +1870,7 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
     r = PyDict_SetItem(structRegistry, py_signature, structType);
     if (unlikely(r == -1)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
+        PyMem_Free(signature);
         Py_DECREF(py_signature);
         structType = NULL;
         // LCOV_EXCL_STOP
@@ -1793,12 +1880,14 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* signature, const char*
     if (PySet_Add(allStructs, structType) == -1) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
         (void)PyDict_DelItem(structRegistry, py_signature);
+        PyMem_Free(signature);
         Py_DECREF(py_signature);
         structType = NULL;
         // LCOV_EXCL_STOP
         goto exit; // LCOV_EXCL_LINE
     }
 
+    PyMem_Free(signature);
     Py_DECREF(py_signature);
 exit:
 #ifdef Py_GIL_DISABLED
