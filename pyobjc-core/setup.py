@@ -573,11 +573,16 @@ def _fixup_compiler(use_ccache):
         log.info(f"Use '{cc}' instead of '{oldcc}' as the compiler")
 
         config_vars = get_config_vars()
-        for env in ("BLDSHARED", "LDSHARED", "CC", "CXX"):
+        for env in ("BLDSHARED", "LDSHARED", "CC", "CXX", "CCSHARED", "LINKCC"):
             if env in config_vars and env not in os.environ:
                 split = config_vars[env].split()
+                if not split:
+                    continue
                 split[0] = cc if env != "CXX" else cc + "++"
                 config_vars[env] = " ".join(split)
+
+        for env in ("CC",):
+            os.environ[env] = config_vars[env]
 
     cflags = get_config_var("CFLAGS")
     if re.search(r"-arch\s+i386", cflags) is not None:
