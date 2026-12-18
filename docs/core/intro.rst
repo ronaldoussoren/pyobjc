@@ -715,24 +715,41 @@ for that other object.  The bridge cannot solve the issues this introduces
 for you, which means that you get hard crashes when you're not careful when
 dealing with those :mod:`weak references <weakref>`.
 
-The basic rule to deal with weak references is: make sure objects stays
+The basic rule to deal with weak references is: make sure objects stay
 alive as long as someone might have a weak reference to them.  Due to the way
-the bridge works, this means that you must make sure that you don't create
-weak references from Objective-C to a plain Python object.  The Python
-object stays alive, but the proxy object as seen by the Objective-C code is
-actually an autoreleased object that will be cleaned up unless the Objective-C
-code increases its reference count.
+the bridge works, you must avoid creating weak references from Objective-C to
+a plain Python object.  When a plain Python object is passed to Objective-C,
+PyObjC creates an autoreleased proxy object (such as ``OC_PythonObject``).
+Even if the Python object stays alive in Python (for example, in a Python
+``list`` or ``dict``), the Objective-C proxy is autoreleased and will be
+deallocated when the current autorelease pool drains unless Objective-C
+increases its reference count.
+
+There are two ways to prevent dangling pointers when Objective-C stores a
+weak reference:
+
+* Use subclasses of ``NSObject`` for objects passed to APIs that store weak
+  references.  Python keeps a direct retaining reference to the Objective-C
+  instance, so the pointer seen by Objective-C stays valid as long as the
+  Python reference exists.
+
+* If you must return plain Python objects, store them in an Objective-C
+  container (such as an ``NSMutableArray`` or ``NSMutableDictionary``) whose
+  lifetime matches the weak reference.  Adding an object to an Objective-C
+  container retains the proxy object itself.
 
 The document :doc:`Notes on supported APIs and classes on macOS </apinotes>` contains
 information about classes that work with weak references.  The most important
-are notification centers and ``NSOutlineView``, to be exact: the outline view
-stores weak references to the objects return by the method
-``outlineView:child:ofItem:`` of its data source.  The easiest way to avoid
-crashes with outline views is to make sure that your model for the view uses
-subclasses of ``NSObject`` to represent the nodes in the outline view.
+are notification centers and ``NSOutlineView``.  Specifically, ``NSOutlineView``
+stores weak references to the objects returned by the method
+``outlineView:child:ofItem:`` of its data source.  To avoid crashes with
+outline views, either use subclasses of ``NSObject`` to represent the nodes in
+your model, or keep the returned items in an Objective-C container such as
+``NSMutableArray``.
 
 Another gotcha is that ``obj.setDelegate_()`` often does *not* retain the
-delegate, so a reference should be maintained elsewhere.
+delegate, so a reference should be maintained elsewhere (and the delegate
+should be an ``NSObject`` subclass).
 
 Protocols
 .........

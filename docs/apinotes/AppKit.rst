@@ -80,6 +80,20 @@ NOTE: This class is deprecated by Apple, use ``QTMovie`` instead.
 
   This method is not supported.
 
+``NSOutlineView``
+.................
+
+* ``NSOutlineViewDataSource`` (``-outlineView:child:ofItem:``)
+
+  ``NSOutlineView`` stores unretained (weak) references to the item objects
+  returned by ``outlineView:child:ofItem:``.  Returning plain Python objects
+  without retaining their Objective-C proxy leads to dangling pointers and
+  crashes when the autorelease pool drains.  Either represent outline items
+  with subclasses of ``NSObject`` kept alive by your model, or store the
+  returned items in an Objective-C container such as ``NSMutableArray`` so
+  that the proxy objects are retained.  See :doc:`/core/intro` for details on
+  Objective-C weak references and Python proxies.
+
 ``NSPrintInfo``
 ................
 
