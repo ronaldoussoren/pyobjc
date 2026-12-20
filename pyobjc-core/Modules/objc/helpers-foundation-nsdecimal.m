@@ -421,26 +421,26 @@ decimal_richcompare(PyObject* self, PyObject* other, int type)
 
     if (!Decimal_Check(other)) {
         if (type == Py_EQ) {
-            Py_CLEAR(self);
-            Py_CLEAR(other);
+            Py_DECREF(self);
+            Py_DECREF(other);
             Py_RETURN_FALSE;
 
         } else if (type == Py_NE) {
-            Py_CLEAR(self);
-            Py_CLEAR(other);
+            Py_DECREF(self);
+            Py_DECREF(other);
             Py_RETURN_TRUE;
         }
 
         PyErr_Format(PyExc_TypeError, "Cannot compare NSDecimal and %s",
                      other->ob_type->tp_name);
-        Py_CLEAR(self);
-        Py_CLEAR(other);
+        Py_DECREF(self);
+        Py_DECREF(other);
         return NULL;
     }
 
     res = NSDecimalCompare(&Decimal_Value(self), &Decimal_Value(other));
-    Py_CLEAR(self);
-    Py_CLEAR(other);
+    Py_DECREF(self);
+    Py_DECREF(other);
 
     switch (type) { // LCOV_BR_EXCL_LINE
     case Py_LT:
@@ -561,8 +561,8 @@ static PyObject* _Nullable decimal_result_to_python(NSCalculationError status,
                                                                                          \
         err = nsdecimal_function(&result, &Decimal_Value(left), &Decimal_Value(right),   \
                                  NSRoundPlain);                                          \
-        Py_CLEAR(left);                                                                  \
-        Py_CLEAR(right);                                                                 \
+        Py_DECREF(left);                                                                 \
+        Py_DECREF(right);                                                                \
         return decimal_result_to_python(err, &result, false);                            \
     }
 
@@ -581,8 +581,8 @@ decimal_floordivide(PyObject* left, PyObject* right)
 
     err = NSDecimalDivide(&result, &Decimal_Value(left), &Decimal_Value(right),
                           NSRoundPlain);
-    Py_CLEAR(left);
-    Py_CLEAR(right);
+    Py_DECREF(left);
+    Py_DECREF(right);
     return decimal_result_to_python(err, &result, true);
 }
 
