@@ -1725,6 +1725,7 @@ def generate_testext_callfromobjc(stream, signature):
             )
             print("         PyObjC_GIL_FORWARD_EXC();", file=stream)
             print("     }", file=stream)
+            print("     Py_CLEAR(inter);", file=stream)
             print("     PyObjC_END_WITH_GIL", file=stream)
             print("     return cinter;", file=stream)
             print("}", file=stream)

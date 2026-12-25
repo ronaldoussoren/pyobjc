@@ -11056,6 +11056,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -11069,6 +11070,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -11095,6 +11097,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -11147,6 +11150,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -11173,6 +11177,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -11277,6 +11282,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12507,6 +12513,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12522,6 +12529,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12553,6 +12561,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12601,6 +12610,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12635,6 +12645,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12651,6 +12662,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12665,6 +12677,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12691,6 +12704,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12704,6 +12718,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12717,6 +12732,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12730,6 +12746,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
@@ -12804,6 +12821,7 @@ static BOOL      shouldRaise = NO;
         if (PyObjC_PythonToObjC("@", inter, &cinter) == -1) {
             PyObjC_GIL_FORWARD_EXC();
         }
+        Py_CLEAR(inter);
     PyObjC_END_WITH_GIL
     return cinter;
 }
