@@ -99,8 +99,6 @@ static PyObject* _Nullable object_repr(PyObject* _self)
     /* Try to call the method 'description', which is the ObjC
      * equivalent of __repr__. If that fails we'll fall back to
      * the default repr.
-     *
-     * Free threaded: the UNINITIALIZED flags is never re-set once cleared.
      */
     PyObject* args[2] = {NULL, (PyObject*)self};
     res = PyObject_VectorcallMethod(PyObjCNM_description, args + 1,
