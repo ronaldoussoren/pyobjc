@@ -75,6 +75,9 @@
 - (void)setStoredObjectToResultOf:(SEL)aSelector on:(NSObject*)object
 {
     [self setStoredObject:[object performSelector:aSelector]];
+    if (sel_isEqual(aSelector, @selector(new))) {
+        [storedObject release]; // New returns +1
+    }
 }
 
 - (void)setStoredObjectToInteger:(int)value

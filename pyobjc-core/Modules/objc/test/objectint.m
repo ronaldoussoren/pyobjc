@@ -337,7 +337,7 @@ struct objectvaluearray {
  */
 + (NSString*)copyDescriptionOf:(NSObject*)object
 {
-    return [object _copyDescription];
+    return [[object _copyDescription] autorelease];
 }
 
 + (bool)isNSArrayOf:(NSObject*)object
@@ -627,7 +627,7 @@ struct objectvaluearray {
     inv.selector = @selector(_copyDescription);
     [object forwardInvocation:inv];
     [inv getReturnValue:&result];
-    return result;
+    return [result autorelease];
 }
 
 + (NSObject*)invokeCopyOf:(NSObject*)object

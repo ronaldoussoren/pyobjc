@@ -1686,6 +1686,10 @@ func(void)
 {
     for (int i = 0; i < count; i++) {
         @try {
+            if (arrayWithCountBuffer[i] != nil) {
+                [arrayWithCountBuffer[i] release];
+            }
+
             arrayWithCountBuffer[i] = [[class alloc] init];
         } @catch (NSException* exc) {
             for (int j = 0; j < i; j++) {
