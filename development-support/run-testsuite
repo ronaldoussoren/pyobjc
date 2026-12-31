@@ -241,6 +241,7 @@ def run_tests(
                 "/usr/bin/arch",
                 f"-{arch}",
                 interpreter,
+                "-Xdev",
             ]
             + extra_py_args
             + [
