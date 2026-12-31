@@ -27,24 +27,38 @@ Version 13.1.1
   This should affect nobody as the corresponding Apple framework
   has no public Objective-C API.
 
-* Fix reference leak in SIMD support for :class:`objc.function`
 
-  This used to leak a Python int for every instance of
-  :class:`objc.function` created.
+* Did an audit on memory usage due to :issue:`698` and this found
+  more issues that were fixed. The list below excludes leaks that
+  are limited to program startup.
 
-* Fix memory leak while resolving methods on the Objective-C class.
+  * Fix a reference leak in Using the ``allocWithZone_`` method in Python
+    to allocate Objective-C instances (using ``alloc`` is more common,
+    and was not affected)
 
-  This primarily affects code that resolve a lot of different methods
-  as the result of resolving a method is cached.
+  * Fix reference leak in SIMD support for :class:`objc.function`
 
-* Fix reference leak when converting a python :class`datetime.datetime`
-  instance to an Objective-C object.
+     This used to leak a Python int for every instance of
+    :class:`objc.function` created.
 
-* Fix reference leak in the ``__repr__`` implementation for the
-  Python representation of Objective-C structs (such as :class:`Foundation.NSRect`).
+  * Fix memory leak while resolving methods on the Objective-C class.
 
-* Fix reference leak when implicitly coercing a value to :class:`objc.NSDecimal`
-  (comparing, numeric operations).
+    This primarily affects code that resolve a lot of different methods
+    as the result of resolving a method is cached.
+
+  * Fix reference leak when converting a python :class`datetime.datetime`
+    instance to an Objective-C object.
+
+  * Fix reference leak in the ``__repr__`` implementation for the
+    Python representation of Objective-C structs (such as :class:`Foundation.NSRect`).
+
+  * Fix reference leak when implicitly coercing a value to :class:`objc.NSDecimal`
+    (comparing, numeric operations).
+
+  * Fix leaks when calling Objective-C functions or methods
+
+  * Fix leaks when calling Python methods from Objective-C (related
+    to some variants of pass-by-reference arguments).
 
 Version 13.1
 ------------
