@@ -432,7 +432,7 @@ static ffi_type* _Nullable struct_to_ffi_type(const char* argtype)
                  * already been checked by our caller.
                  */
                 // LCOV_EXCL_START
-                PyMem_Free(type->elements);
+                free_type(type);
                 Py_DECREF(typestr);
                 return NULL;
                 // LCOV_EXCL_STOP
@@ -444,7 +444,7 @@ static ffi_type* _Nullable struct_to_ffi_type(const char* argtype)
             if (unlikely(curtype == NULL)) { // LCOV_BR_EXCL_LINE
                 // LCOV_EXCL_START
                 Py_DECREF(typestr);
-                PyMem_Free(type->elements);
+                free_type(type);
                 return NULL;
                 // LCOV_EXCL_STOP
             }
@@ -464,10 +464,10 @@ static ffi_type* _Nullable struct_to_ffi_type(const char* argtype)
 
     PyObject* actual = NULL;
     r                = PyDict_SetDefaultRef(struct_types, typestr, v, &actual);
+    Py_CLEAR(v);
+    Py_CLEAR(typestr);
     if (unlikely(r == -1)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
-        Py_DECREF(typestr);
-        Py_DECREF(v);
         return NULL;
         // LCOV_EXCL_STOP
     }
@@ -476,14 +476,9 @@ static ffi_type* _Nullable struct_to_ffi_type(const char* argtype)
     Py_CLEAR(actual);
     if (unlikely(type == NULL)) { // LCOV_BR_EXCL_LINE
         // LCOV_EXCL_START
-        Py_DECREF(typestr);
-        Py_DECREF(v);
         return NULL;
         // LCOV_EXCL_STOP
     }
-
-    Py_DECREF(v);
-    Py_DECREF(typestr);
 
     return type;
 }
@@ -794,7 +789,8 @@ done:
 static Py_ssize_t
 parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                   Py_ssize_t argoffset, void** byref, struct byref_attr* byref_attr,
-                  ffi_type** arglist, void** values, Py_ssize_t curarg)
+                  ffi_type** arglist, void** values, Py_ssize_t curarg,
+                  Py_ssize_t* argCount)
 {
     /* Walk the format string as a UTF-8 encoded ASCII value. This isn't
      * perfect but keeps the code simple.
@@ -887,6 +883,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(int));
             byref_attr[curarg].token = 0;
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -926,6 +923,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 values[curarg]           = byref[curarg];
                 arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(int));
                 byref_attr[curarg].token = 0;
+                *argCount                = MAX(*argCount, curarg);
                 argoffset++;
                 curarg++;
             } else {
@@ -1017,6 +1015,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
 
             values[curarg]           = byref[curarg];
             byref_attr[curarg].token = 0;
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1055,6 +1054,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
             byref_attr[curarg].token = 0;
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1102,6 +1102,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
             byref_attr[curarg].token = 0;
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1139,6 +1140,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             byref_attr[curarg].token = 0;
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1165,6 +1167,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 byref_attr[curarg].token = 0;
                 arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(wchar_t*));
                 values[curarg]           = byref + curarg;
+                *argCount                = MAX(*argCount, curarg);
 
             } else {
                 /* char */
@@ -1186,6 +1189,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
                 byref_attr[curarg].token = 0;
                 arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
                 values[curarg]           = byref[curarg];
+                *argCount                = MAX(*argCount, curarg);
             }
 
             argoffset++;
@@ -1213,6 +1217,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             byref_attr[curarg].token = 0;
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(&typecode);
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1233,6 +1238,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
             byref_attr[curarg].token = 0;
             values[curarg]           = byref[curarg];
             arglist[curarg]          = PyObjCFFI_Typestr2FFI(@encode(void*));
+            *argCount                = MAX(*argCount, curarg);
 
             argoffset++;
             curarg++;
@@ -1260,7 +1266,7 @@ parse_printf_args(PyObject* py_format, PyObject* const* args, size_t nargs,
 static Py_ssize_t
 parse_varargs_array(PyObjCMethodSignature* methinfo, PyObject* const* args, size_t nargs,
                     Py_ssize_t argoffset, void** byref, ffi_type** arglist, void** values,
-                    Py_ssize_t count)
+                    Py_ssize_t count, Py_ssize_t* argCount)
 {
     Py_ssize_t curarg = Py_SIZE(methinfo) - 1;
     Py_ssize_t maxarg = nargs;
@@ -1305,10 +1311,12 @@ parse_varargs_array(PyObjCMethodSignature* methinfo, PyObject* const* args, size
 
         values[curarg]  = byref[curarg];
         arglist[curarg] = &ffi_type_pointer;
+        *argCount       = MAX(*argCount, curarg);
     }
     byref[curarg]   = NULL;
     values[curarg]  = &byref[curarg];
     arglist[curarg] = &ffi_type_pointer;
+    *argCount       = MAX(*argCount, curarg + 1);
     return curarg + 1;
 }
 
@@ -1340,7 +1348,7 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
     PyObjCMethodSignature* methinfo      = userdata->methinfo;
     Py_ssize_t             methinfo_size = Py_SIZE(methinfo);
     Py_ssize_t             i, startArg;
-    PyObject*              res;
+    PyObject*              res         = NULL;
     PyObject*              v           = NULL;
     int                    have_output = 0;
     const char*            rettype;
@@ -1702,7 +1710,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                     case PyObjC_kPointerPlain:
                         err = depythonify_c_return_value(unqualified_type, res, resp);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -1713,7 +1720,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             rest, count, res, resp, methinfo->rettype->alreadyRetained,
                             methinfo->rettype->alreadyCFRetained);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -1723,7 +1729,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             rest, -1, res, resp, methinfo->rettype->alreadyRetained,
                             methinfo->rettype->alreadyCFRetained);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -1733,7 +1738,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             rest, res, resp, methinfo->rettype->alreadyRetained,
                             methinfo->rettype->alreadyCFRetained);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -1759,7 +1763,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             rest, count, res, resp, methinfo->rettype->alreadyRetained,
                             methinfo->rettype->alreadyCFRetained);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -1805,7 +1808,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                                          userdata->callable);
                         }
                     }
-                    Py_DECREF(res);
                     goto error;
                 }
             }
@@ -2004,7 +2006,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
             if (!PyTuple_Check(res) || PyTuple_Size(res) != have_output + 1) {
                 PyErr_Format(PyExc_TypeError, "%s: Need tuple of %d arguments as result",
                              sel_getName(*(SEL*)args[1]), have_output + 1);
-                Py_DECREF(res);
                 goto error;
             }
 
@@ -2029,7 +2030,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             depythonify_c_return_value(unqualified_type, real_res, resp);
 
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -2042,7 +2042,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             methinfo->rettype->alreadyCFRetained);
 
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -2054,7 +2053,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             methinfo->rettype->alreadyCFRetained);
 
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -2065,7 +2063,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             methinfo->rettype->alreadyCFRetained);
 
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                         break;
@@ -2092,7 +2089,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                                 methinfo->rettype->alreadyRetained,
                                 methinfo->rettype->alreadyCFRetained);
                             if (err == -1) {
-                                Py_DECREF(res);
                                 goto error;
                             }
                         } else {
@@ -2128,7 +2124,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                                      "a value",
                                      sel_getName(*(SEL*)args[1]));
                     }
-                    Py_DECREF(res);
                     goto error;
                 }
 
@@ -2154,7 +2149,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
             if (!PyTuple_Check(res) || PyTuple_Size(res) != have_output) {
                 PyErr_Format(PyExc_TypeError, "%s: Need tuple of %d arguments as result",
                              sel_getName(*(SEL*)args[1]), have_output);
-                Py_DECREF(res);
                 goto error;
             }
             real_res = NULL;
@@ -2399,7 +2393,6 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
                             methinfo->rettype->alreadyRetained,
                             methinfo->rettype->alreadyCFRetained);
                         if (err == -1) {
-                            Py_DECREF(res);
                             goto error;
                         }
                     }
@@ -2407,7 +2400,7 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
             }
         }
     }
-    Py_DECREF(res);
+    Py_CLEAR(res);
 
     /* Do this at the end to ensure we work correctly when
      * 'res' is 'pyself' and 'pyself' those are the only
@@ -2434,6 +2427,7 @@ method_stub(ffi_cif* cif __attribute__((__unused__)), void* resp, void** args,
     return;
 
 error:
+    Py_CLEAR(res);
     if (pyself) {
         PyObjCObject_ReleaseTransient(pyself, cookie);
     }
@@ -3016,7 +3010,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                          Py_ssize_t     argbuf_len
                          __attribute__((__unused__)), /* only used in debug builds */
                          void** byref, struct byref_attr* byref_attr, ffi_type** arglist,
-                         void** values)
+                         void** values, Py_ssize_t* valueCount)
 {
     Py_ssize_t py_arg = 0;
     Py_ssize_t i;
@@ -3033,6 +3027,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
      */
 
     Py_ssize_t meth_arg_count;
+    *valueCount = 0;
 
     if (methinfo->variadic
         && (methinfo->null_terminated_array || (methinfo->arrayArg != -1))) {
@@ -3062,6 +3057,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
             argument = args[py_arg];
             py_arg++;
+            byref[i] = NULL;
 
             if (argument == Py_None) {
                 /* Fall through to the default
@@ -3072,9 +3068,10 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
             } else if (argument == PyObjC_NULL) {
                 if (methinfo->argtype[i]->allowNULL) {
                     assert(byref != NULL);
-                    byref[i]   = NULL;
-                    arglist[i] = &ffi_type_pointer;
-                    values[i]  = byref + i;
+                    byref[i]    = NULL;
+                    arglist[i]  = &ffi_type_pointer;
+                    values[i]   = byref + i;
+                    *valueCount = i;
 
                     error = 0;
 
@@ -3131,8 +3128,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
                 arg = NULL;
 
-                arglist[i] = &ffi_type_pointer;
-                values[i]  = byref + i;
+                arglist[i]  = &ffi_type_pointer;
+                values[i]   = byref + i;
+                *valueCount = i;
 
                 /* Clear the output buffer, just in case the called
                  * function doesn't write anything into the buffer.
@@ -3174,8 +3172,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     memset(byref[i], 0, sz);
                 }
 
-                arglist[i] = &ffi_type_pointer;
-                values[i]  = byref + i;
+                arglist[i]  = &ffi_type_pointer;
+                values[i]   = byref + i;
+                *valueCount = i;
                 break;
 
             case PyObjC_kVariableLengthArray:
@@ -3194,8 +3193,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                         "Need explicit buffer for variable-length array output argument");
                     return -1;
                 }
-                arglist[i] = &ffi_type_pointer;
-                values[i]  = byref + i;
+                arglist[i]  = &ffi_type_pointer;
+                values[i]   = byref + i;
+                *valueCount = i;
                 break;
 
             case PyObjC_kArrayCountInArg:
@@ -3220,7 +3220,10 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
             case _C_UNION_B:
                 /* Allocate space and encode */
 
-                sz       = PyObjCRT_SizeOfType(argtype);
+                sz = PyObjCRT_SizeOfType(argtype);
+                if (sz == -1) {
+                    return -1;
+                }
                 byref[i] = PyMem_Malloc(sz);
                 if (unlikely(byref[i] == NULL)) { // LCOV_BR_EXCL_LINE
                     // LCOV_EXCL_START
@@ -3228,21 +3231,23 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     return -1;
                     // LCOV_EXCL_STOP
                 }
-                error = depythonify_c_value(argtype, argument, byref[i]);
+                *valueCount = i;
+                error       = depythonify_c_value(argtype, argument, byref[i]);
+                if (error != -1) {
+                    arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
+                    if (arglist[i] == NULL) {
+                        PyMem_Free(byref[i]);
+                        byref[i] = NULL;
+                        return -1;
+                    }
 
-                arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
-                if (arglist[i] == NULL) {
-                    PyMem_Free(byref[i]);
-                    byref[i] = NULL;
-                    return -1;
-                }
+                    byref_attr[i].token = 0;
+                    if (*argtype == _C_ARY_B) { // LCOV_BR_EXCL_LINE
+                        values[i] = &byref[i];  // LCOV_EXCL_LINE
 
-                byref_attr[i].token = 0;
-                if (*argtype == _C_ARY_B) { // LCOV_BR_EXCL_LINE
-                    values[i] = &byref[i];  // LCOV_EXCL_LINE
-
-                } else {
-                    values[i] = byref[i];
+                    } else {
+                        values[i] = byref[i];
+                    }
                 }
                 break;
 
@@ -3273,8 +3278,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                         arg = argbuf + argbuf_cur;
                         argbuf_cur += sizeof(PyObjC_callback_function);
                         assert(argbuf_cur <= argbuf_len);
-                        arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
-                        values[i]  = arg;
+                        arglist[i]  = PyObjCFFI_Typestr2FFI(argtype);
+                        values[i]   = arg;
+                        *valueCount = i;
 
                         if (argument == Py_None) {
                             *(PyObjC_callback_function*)arg = NULL;
@@ -3330,8 +3336,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     if (argument == PyObjC_NULL || argument == Py_None) {
                         if (methinfo->argtype[i]->allowNULL) {
 
-                            byref[i] = NULL;
-                            error    = 0;
+                            byref[i]    = NULL;
+                            error       = 0;
+                            *valueCount = i;
                         } else {
                             PyErr_Format(PyExc_ValueError,
                                          "argument %ld isn't allowed to be NULL",
@@ -3350,6 +3357,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                 // LCOV_EXCL_STOP
                             } else { // LCOV_EXCL_LINE
                                 error = depythonify_c_value(resttype, argument, byref[i]);
+                                *valueCount = i;
                             }
                             break;
 
@@ -3363,7 +3371,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                             if (byref_attr[i].token == -1) {
                                 error = -1;
                             } else {
-                                error = 0;
+                                *valueCount = i;
+                                error       = 0;
                             }
                             break;
 
@@ -3375,7 +3384,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                             if (byref_attr[i].token == -1) {
                                 error = -1;
                             } else {
-                                error = 0;
+                                *valueCount = i;
+                                error       = 0;
                             }
                             break;
 
@@ -3391,6 +3401,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                     memcpy(byref[i], PyBytes_AsString(argument),
                                            PyBytes_Size(argument));
                                     ((char*)(byref[i]))[PyBytes_Size(argument)] = '\0';
+                                    *valueCount                                 = i;
                                 }
 
                             } else if (*resttype == _C_CHAR_AS_TEXT
@@ -3406,6 +3417,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                            PyByteArray_Size(argument));
                                     ((char*)(byref[i]))[PyByteArray_Size(argument)] =
                                         '\0';
+                                    *valueCount = i;
                                 }
 
                             } else if (*resttype == _C_UNICHAR
@@ -3427,6 +3439,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                         *(unichar*)(((char*)byref[i])
                                                     + PyBytes_Size(as_utf16) - 2) = 0;
                                         Py_CLEAR(as_utf16);
+                                        *valueCount = i;
                                     }
                                 }
 
@@ -3450,6 +3463,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                             methinfo->argtype[i]->alreadyCFRetained);
                                     }
                                     Py_DECREF(seq);
+                                    *valueCount = i;
                                 }
                             }
                             break;
@@ -3475,8 +3489,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                         } // LCOV_EXCL_LINE
                     }
 
-                    arglist[i] = &ffi_type_pointer;
-                    values[i]  = byref + i;
+                    arglist[i]  = &ffi_type_pointer;
+                    values[i]   = byref + i;
+                    *valueCount = i;
 
                 } else {
                     /* just encode */
@@ -3491,8 +3506,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     }
                     error = depythonify_c_value(argtype + 1, argument, arg);
 
-                    arglist[i] = PyObjCFFI_Typestr2FFI(argtype + 1);
-                    values[i]  = arg;
+                    arglist[i]  = PyObjCFFI_Typestr2FFI(argtype + 1);
+                    values[i]   = arg;
+                    *valueCount = i;
                 }
                 break;
 
@@ -3501,8 +3517,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                 arglist[i] = NULL;
                 if (argument == PyObjC_NULL) {
                     if (methinfo->argtype[i]->allowNULL) {
-                        byref[i] = NULL;
-                        error    = 0;
+                        byref[i]    = NULL;
+                        error       = 0;
+                        *valueCount = i;
 
                     } else {
                         PyErr_Format(PyExc_ValueError,
@@ -3526,8 +3543,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
                         error = depythonify_c_value(argtype, argument, arg);
 
-                        arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
-                        values[i]  = arg;
+                        arglist[i]  = PyObjCFFI_Typestr2FFI(argtype);
+                        values[i]   = arg;
+                        *valueCount = i;
                         break;
 
                     case PyObjC_kFixedLengthArray: {
@@ -3537,6 +3555,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                             NO, YES, resttype, argument, byref + i, &count,
                             &byref_attr[i].obj, &byref_attr[i].view);
 
+                        *valueCount = i;
                         if (byref_attr[i].token == -1) {
                             error = -1;
                         }
@@ -3557,7 +3576,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
                             } else {
                                 memcpy(byref[i], view.buf, view.len);
-                                error = 0;
+                                *valueCount = i;
+                                error       = 0;
                             }
 
                             PyBuffer_Release(&view);
@@ -3582,6 +3602,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                             } else {
                                 memcpy(byref[i], view.buf, view.len);
                                 ((char*)byref[i])[view.len] = '\0';
+                                *valueCount                 = i;
                             }
 
                             PyBuffer_Release(&view);
@@ -3603,8 +3624,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                 }
 
                 if (arglist[i] == NULL) {
-                    arglist[i] = &ffi_type_pointer;
-                    values[i]  = byref + i;
+                    arglist[i]  = &ffi_type_pointer;
+                    values[i]   = byref + i;
+                    *valueCount = i;
                 }
                 break;
 
@@ -3624,8 +3646,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     arg        = argbuf + argbuf_cur;
                     argbuf_cur += sizeof(PyObjC_callback_function);
                     assert(argbuf_cur <= argbuf_len);
-                    arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
-                    values[i]  = arg;
+                    arglist[i]  = PyObjCFFI_Typestr2FFI(argtype);
+                    values[i]   = arg;
+                    *valueCount = i;
 
                     if (argument == Py_None) {
                         *(PyObjC_callback_function*)arg = NULL;
@@ -3691,6 +3714,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                         argbuf_cur += PyObjCRT_SizeOfType(argtype);
                         assert(argbuf_cur <= argbuf_len);
                         *(void**)arg = NULL;
+                        *valueCount  = i;
                     } else {
                         if (methinfo->argtype[i]->callable == NULL) {
                             PyErr_Format(
@@ -3711,8 +3735,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                         byref_attr[i].obj = PyCapsule_New(*(void**)arg, "objc.__block__",
                                                           block_capsule_cleanup);
                     }
-                    arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
-                    values[i]  = arg;
+                    arglist[i]  = PyObjCFFI_Typestr2FFI(argtype);
+                    values[i]   = arg;
+                    *valueCount = i;
 
                     break;
                 }
@@ -3731,7 +3756,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
 
                 error = depythonify_c_value(argtype, argument, arg);
 
-                arglist[i] = PyObjCFFI_Typestr2FFI(argtype);
+                arglist[i]  = PyObjCFFI_Typestr2FFI(argtype);
+                *valueCount = i;
                 if (arglist[i] == NULL) {
                     return -1;
                 }
@@ -3792,6 +3818,11 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     } else {
                         PyErr_Clear();
 
+                        if (byref[i] != NULL) {
+                            PyMem_Free(byref[i]);
+                            byref[i] = NULL;
+                        }
+
                         byref[i] = PyMem_Malloc(count * PyObjCRT_SizeOfType(resttype));
                         if (unlikely(byref[i] == NULL)) { // LCOV_BR_EXCL_LINE
                             // LCOV_EXCL_START
@@ -3804,8 +3835,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     }
                 }
 
-                arglist[i] = &ffi_type_pointer;
-                values[i]  = byref + i;
+                arglist[i]  = &ffi_type_pointer;
+                values[i]   = byref + i;
+                *valueCount = MAX(*valueCount, i);
 
             } else {
                 /* Encode argument, maybe after allocating space */
@@ -3847,6 +3879,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                                     "array size in invalid argument");
                                     return -1;
                                 }
+                                if (byref[i] != NULL)
+                                    abort();
                                 count = extract_count(
                                     methinfo->argtype[i]->arrayArg - (int)argOffset,
                                     methinfo->argtype[methinfo->argtype[i]->arrayArg]
@@ -3864,8 +3898,9 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                     return -1;
                                 }
 
-                                arglist[i] = &ffi_type_pointer;
-                                values[i]  = byref + i;
+                                arglist[i]  = &ffi_type_pointer;
+                                values[i]   = byref + i;
+                                *valueCount = MAX(*valueCount, i);
                                 break;
                             }
                         }
@@ -3880,7 +3915,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
         Py_ssize_t r;
 
         r = parse_printf_args(printf_format, args, nargs, py_arg, byref, byref_attr,
-                              arglist, values, Py_SIZE(methinfo));
+                              arglist, values, Py_SIZE(methinfo), valueCount);
         if (r == -1) {
             return -1;
         }
@@ -3893,8 +3928,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
     } else if (methinfo->variadic && methinfo->null_terminated_array) {
         Py_ssize_t r;
 
-        r = parse_varargs_array(methinfo, args, nargs, py_arg, byref, arglist, values,
-                                -1);
+        r = parse_varargs_array(methinfo, args, nargs, py_arg, byref, arglist, values, -1,
+                                valueCount);
 
         if (r == -1) {
             return -1;
@@ -3917,7 +3952,7 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
         }
 
         r = parse_varargs_array(methinfo, args, nargs, py_arg, byref, arglist, values,
-                                cnt);
+                                cnt, valueCount);
 
         if (r == -1) {
             return -1;
@@ -4549,26 +4584,19 @@ PyObjCFFI_FreeByRef(Py_ssize_t argcount, void** byref, struct byref_attr* byref_
 {
     Py_ssize_t i;
     assert(byref != NULL);
-    for (i = 0; i < argcount; i++) {
-        if (byref[i] == NULL) {
-            Py_XDECREF(byref_attr[i].obj);
-            continue;
+    for (i = 0; i <= argcount; i++) {
+        if (byref[i] != NULL) {
+            if (byref_attr[i].token != 0) {
+                PyObjC_FreeCArray(byref_attr[i].token, &(byref_attr[i].view));
+
+            } else {
+                PyMem_Free(byref[i]);
+            }
+            byref[i]            = NULL;
+            byref_attr[i].token = 0;
         }
-
-        if (byref_attr[i].token != 0) {
-            PyObjC_FreeCArray(byref_attr[i].token, &(byref_attr[i].view));
-            byref[i] = NULL;
-
-            /* XXX: Check if this is correct, .obj is sometimes set
-             * without using the CArray functions.
-             */
-            Py_XDECREF(byref_attr[i].obj);
-            byref_attr[i].obj = (PyObject* _Nonnull)NULL;
-
-        } else {
-            PyMem_Free(byref[i]);
-            byref[i] = NULL;
-        }
+        Py_XDECREF(byref_attr[i].obj);
+        byref_attr[i].obj = (PyObject* _Nonnull)NULL;
     }
 }
 
@@ -4613,12 +4641,12 @@ PyObject* _Nullable PyObjCFFI_Caller(PyObject* aMeth, PyObject* self,
     ffi_cif                cif;
     ffi_type*              arglist[MAX_ARGCOUNT];
     void*                  values[MAX_ARGCOUNT];
-    struct byref_attr      byref_attr[MAX_ARGCOUNT] = {
-        {0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}};
-    void*      byref[MAX_ARGCOUNT] = {0};
-    Py_ssize_t r;
-    void*      msgResult;
-    Py_ssize_t resultSize;
+    struct byref_attr      byref_attr[MAX_ARGCOUNT] = {BYREF_ATTR_INIT};
+    void*                  byref[MAX_ARGCOUNT]      = {0};
+    Py_ssize_t             arg_count                = 0;
+    Py_ssize_t             r;
+    void*                  msgResult;
+    Py_ssize_t             resultSize;
 #ifndef __arm64__
     int useStret;
 #endif
@@ -4828,7 +4856,7 @@ PyObject* _Nullable PyObjCFFI_Caller(PyObject* aMeth, PyObject* self,
     }
 
     r = PyObjCFFI_ParseArguments(methinfo, 2, args, nargs, argbuf_cur, argbuf, argbuf_len,
-                                 byref, byref_attr, arglist, values);
+                                 byref, byref_attr, arglist, values, &arg_count);
     if (r == -1) {
         goto error_cleanup;
     }
@@ -4919,12 +4947,7 @@ PyObject* _Nullable PyObjCFFI_Caller(PyObject* aMeth, PyObject* self,
         [*(id*)msgResult release];
     }
 
-    if (unlikely(variadicAllArgs)) {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo) + nargs, byref, byref_attr);
-
-    } else {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo), byref, byref_attr);
-    }
+    PyObjCFFI_FreeByRef(arg_count, byref, byref_attr);
 
     Py_CLEAR(methinfo);
     PyMem_Free(argbuf);
@@ -4940,11 +4963,8 @@ error_cleanup:
 
     if (methinfo->shortcut_signature) {
         /* pass */
-    } else if (variadicAllArgs) {
-        PyObjCFFI_FreeByRef(nargs, byref, byref_attr);
-
     } else {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo), byref, byref_attr);
+        PyObjCFFI_FreeByRef(arg_count, byref, byref_attr);
     }
 
     if (argbuf) {

@@ -155,7 +155,8 @@ static PyObject* _Nullable func_vectorcall(PyObject* s, PyObject* const* args,
     ffi_type*         arglist[MAX_ARGCOUNT];
     void*             values[MAX_ARGCOUNT];
     void*             byref[MAX_ARGCOUNT]      = {0};
-    struct byref_attr byref_attr[MAX_ARGCOUNT] = {BYREF_ATTR_INT};
+    struct byref_attr byref_attr[MAX_ARGCOUNT] = {BYREF_ATTR_INIT};
+    Py_ssize_t        arg_count                = 0;
     ffi_cif           cif;
     ffi_cif*          cifptr;
 
@@ -236,7 +237,7 @@ static PyObject* _Nullable func_vectorcall(PyObject* s, PyObject* const* args,
     cif_arg_count = PyObjCFFI_ParseArguments(
         self->methinfo, 0, args, nargsf,
         align(PyObjCRT_SizeOfReturnType(self->methinfo->rettype->type), sizeof(void*)),
-        argbuf, argbuf_len, byref, byref_attr, arglist, values);
+        argbuf, argbuf_len, byref, byref_attr, arglist, values, &arg_count);
 
     if (cif_arg_count == -1) {
         goto error;
@@ -302,12 +303,7 @@ static PyObject* _Nullable func_vectorcall(PyObject* s, PyObject* const* args,
                                    byref_out_count, values);
 
 error:
-    if (variadicAllArgs) {
-        PyObjCFFI_FreeByRef(Py_SIZE(self->methinfo) + nargsf, byref, byref_attr);
-
-    } else {
-        PyObjCFFI_FreeByRef(Py_SIZE(self->methinfo), byref, byref_attr);
-    }
+    PyObjCFFI_FreeByRef(arg_count, byref, byref_attr);
 
     assert(argbuf != NULL);
     PyMem_Free(argbuf);

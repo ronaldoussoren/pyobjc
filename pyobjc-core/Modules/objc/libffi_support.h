@@ -17,7 +17,7 @@ struct byref_attr {
     Py_buffer view;
 };
 
-#define BYREF_ATTR_INT {0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
+#define BYREF_ATTR_INIT {0, 0, {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}}
 
 extern int PyObjCFFI_Setup(PyObject* m);
 
@@ -44,12 +44,10 @@ extern PyObjCBlockFunction _Nullable PyObjCFFI_MakeBlockFunction(PyObjCMethodSig
 extern void PyObjCFFI_FreeBlockFunction(PyObjCBlockFunction);
 extern int  PyObjCFFI_CountArguments(PyObjCMethodSignature*, Py_ssize_t, Py_ssize_t*,
                                      Py_ssize_t*, Py_ssize_t*, Py_ssize_t*, BOOL*);
-extern Py_ssize_t PyObjCFFI_ParseArguments(PyObjCMethodSignature*, Py_ssize_t,
-                                           PyObject* _Nonnull const* _Nonnull, size_t,
-                                           Py_ssize_t, unsigned char*, Py_ssize_t,
-                                           void* _Nullable* _Nonnull, struct byref_attr*,
-                                           ffi_type* _Nullable* _Nonnull,
-                                           void* _Nullable* _Nonnull);
+extern Py_ssize_t PyObjCFFI_ParseArguments(
+    PyObjCMethodSignature*, Py_ssize_t, PyObject* _Nonnull const* _Nonnull, size_t,
+    Py_ssize_t, unsigned char*, Py_ssize_t, void* _Nullable* _Nonnull, struct byref_attr*,
+    ffi_type* _Nullable* _Nonnull, void* _Nullable* _Nonnull, Py_ssize_t* _Nonnull);
 
 extern PyObject* _Nullable PyObjCFFI_BuildResult(PyObjCMethodSignature*,
                                                  Py_ssize_t argOffset, void* pRetval,

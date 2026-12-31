@@ -150,7 +150,8 @@ PyObject* _Nullable PyObjCBlock_Call(PyObject* module __attribute__((__unused__)
     ffi_type*              arglist[MAX_ARGCOUNT];
     void*                  values[MAX_ARGCOUNT];
     void*                  byref[MAX_ARGCOUNT]      = {0};
-    struct byref_attr      byref_attr[MAX_ARGCOUNT] = {BYREF_ATTR_INT};
+    struct byref_attr      byref_attr[MAX_ARGCOUNT] = {BYREF_ATTR_INIT};
+    Py_ssize_t             arg_count                = 0;
     ffi_cif                cif;
     PyObject*              retval;
 
@@ -239,14 +240,14 @@ PyObject* _Nullable PyObjCBlock_Call(PyObject* module __attribute__((__unused__)
         methinfo, 1, PyTuple_ITEMS(args), PyTuple_GET_SIZE(args),
         align(PyObjCRT_SizeOfReturnType(methinfo->rettype->type), sizeof(void*))
             + sizeof(void*),
-        argbuf, argbuf_len, byref, byref_attr, arglist, values);
+        argbuf, argbuf_len, byref, byref_attr, arglist, values, &arg_count);
 #else
     cif_arg_count = PyObjCFFI_ParseArguments(
         methinfo, 1, PyTuple_ITEMS(args), PyTuple_GET_SIZE(args),
         align(PyObjCRT_SizeOfReturnType(methinfo->rettype->type), sizeof(void*))
             + sizeof(void*),
         argbuf, argbuf_len, byref, byref_attr, useStret ? arglist + 1 : arglist,
-        useStret ? values + 1 : values);
+        useStret ? values + 1 : values, &arg_count);
 #endif
 
     if (cif_arg_count == -1) {
@@ -345,23 +346,13 @@ PyObject* _Nullable PyObjCBlock_Call(PyObject* module __attribute__((__unused__)
                                    byref_out_count, useStret ? values + 1 : values);
 #endif
 
-    if (variadicAllArgs) {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo) + PyTuple_Size(args), byref, byref_attr);
-
-    } else {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo), byref, byref_attr);
-    }
-
+    PyObjCFFI_FreeByRef(arg_count, byref, byref_attr);
     PyMem_Free(argbuf);
     argbuf = NULL;
     return retval;
 
 error:
-    if (variadicAllArgs) {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo) + PyTuple_Size(args), byref, byref_attr);
-    } else {
-        PyObjCFFI_FreeByRef(Py_SIZE(methinfo), byref, byref_attr);
-    }
+    PyObjCFFI_FreeByRef(arg_count, byref, byref_attr);
     if (unlikely(argbuf)) { // LCOV_BR_EXCL_LINE
         PyMem_Free(argbuf);
     }
