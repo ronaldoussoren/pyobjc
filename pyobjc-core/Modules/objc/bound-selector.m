@@ -252,7 +252,7 @@ static PyObject* _Nullable obj_vectorcall(PyObject* _self,
                                    PyVectorcall_NARGS(nargsf) + 1, kwnames);
     } else {
         PyObject** new_args =
-            PyObject_Malloc(sizeof(PyObject*) * (PyVectorcall_NARGS(nargsf) + 1));
+            PyMem_Malloc(sizeof(PyObject*) * (PyVectorcall_NARGS(nargsf) + 1));
         if (new_args == NULL) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
             PyErr_NoMemory();

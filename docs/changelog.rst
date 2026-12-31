@@ -60,6 +60,13 @@ Version 13.1.1
   * Fix leaks when calling Python methods from Objective-C (related
     to some variants of pass-by-reference arguments).
 
+* Fix mismatched CPython memory allocation API usage (:c:func:`PyObject_Malloc`
+  paired with :c:func:`PyMem_Free`) in the implementation of
+  bound selectors.
+
+  This mostly works, but causes crashes when using ``python -Xdev``.
+
+
 Version 13.1
 ------------
 
