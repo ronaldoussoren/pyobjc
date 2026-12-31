@@ -1204,7 +1204,7 @@ static PyObject* _Nullable struct_repr(PyObject* self)
         PyObject* v;
 
         v = PyUnicode_FromFormat(" %.100s=", member->name);
-        if (unlikely(v == NULL)) { // LDOV_BR_EXCL_LINE
+        if (unlikely(v == NULL)) { // LCOV_BR_EXCL_LINE
             // LCOV_EXCL_START
             Py_CLEAR(cur);
             goto done;
@@ -1862,9 +1862,11 @@ PyObject* _Nullable PyObjC_RegisterStructType(const char* _signature, const char
         /* This leaks some memory, but we cannot safely
          * deallocate the type
          */
+        // LCOV_EXCL_START
         PyMem_Free(signature);
-        structType = NULL; // LCOV_EXCL_LINE
-        goto exit;         // LCOV_EXCL_LINE
+        structType = NULL;
+        goto exit;
+        // LCOV_EXCL_STOP
     }
 
     r = PyDict_SetItem(structRegistry, py_signature, structType);
