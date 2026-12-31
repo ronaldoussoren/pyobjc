@@ -17,7 +17,6 @@ NSObject = objc.lookUpClass("NSObject")
 NSArray = objc.lookUpClass("NSArray")
 NSMutableArray = objc.lookUpClass("NSMutableArray")
 NSData = objc.lookUpClass("NSData")
-NSAutoreleasePool = objc.lookUpClass("NSAutoreleasePool")
 
 
 class TestGenericAlias(TestCase):
@@ -457,16 +456,15 @@ class TestOverridingSpecials(TestCase):
         # Test again, now remove all python references and create one
         # again.
         del aList[:]
-        pool = NSAutoreleasePool.alloc().init()
-        o = ClassWithRetaining.alloc().init()
-        v = NSArray.arrayWithArray_([o])
-        del o
-        self.assertEqual(aList, ["retain", "release", "retain"])
-        o = v[0]
-        self.assertEqual(aList, ["retain", "release", "retain"])
-        del v
-        del o
-        del pool
+        with objc.autorelease_pool():
+            o = ClassWithRetaining.alloc().init()
+            v = NSArray.arrayWithArray_([o])
+            del o
+            self.assertEqual(aList, ["retain", "release", "retain"])
+            o = v[0]
+            self.assertEqual(aList, ["retain", "release", "retain"])
+            del v
+            del o
 
         self.assertEqual(
             aList, ["retain", "release", "retain", "release", "release", "__del__"]

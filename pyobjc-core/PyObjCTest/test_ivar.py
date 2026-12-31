@@ -3,7 +3,6 @@ from PyObjCTest.instanceVariables import ClassWithVariables
 from PyObjCTools.TestSupport import TestCase, NoObjCClass, NotBool
 
 NSObject = objc.lookUpClass("NSObject")
-NSAutoreleasePool = objc.lookUpClass("NSAutoreleasePool")
 NSArray = objc.lookUpClass("NSArray")
 
 
@@ -249,43 +248,38 @@ class TestInstanceVariables(TestCase):
     def testLeak(self):
         # Check that plain python objects are correctly released when
         # they are no longer the value of an attribute
-        pool = NSAutoreleasePool.alloc().init()
-        self.deleted = 0
-        self.object.idVar = Base(lambda: setattr(self, "deleted", 1))  # noqa: B010
-        self.object.idVar = None
-        del pool
+        with objc.autorelease_pool():
+            self.deleted = 0
+            self.object.idVar = Base(lambda: setattr(self, "deleted", 1))  # noqa: B010
+            self.object.idVar = None
         self.assertEqual(self.deleted, 1)
 
     def testLeak2(self):
         self.deleted = 0
 
-        pool = NSAutoreleasePool.alloc().init()
-
-        self.object.idVar = Base(lambda: setattr(self, "deleted", 1))  # noqa: B010
-        del self.object
-        del pool
+        with objc.autorelease_pool():
+            self.object.idVar = Base(lambda: setattr(self, "deleted", 1))  # noqa: B010
+            del self.object
         self.assertEqual(self.deleted, 1)
 
     def testOCLeak(self):
         # Check that Objective-C objects are correctly released when
         # they are no longer the value of an attribute
-        pool = NSAutoreleasePool.alloc().init()
-        self.deleted = 0
-        self.object.idVar = OCBase.alloc().init_(
-            lambda: setattr(self, "deleted", 1)  # noqa: B010
-        )
-        self.object.idVar = None
-        del pool
+        with objc.autorelease_pool():
+            self.deleted = 0
+            self.object.idVar = OCBase.alloc().init_(
+                lambda: setattr(self, "deleted", 1)  # noqa: B010
+            )
+            self.object.idVar = None
         self.assertEqual(self.deleted, 1)
 
     def testOCLeak2(self):
-        pool = NSAutoreleasePool.alloc().init()
-        self.deleted = 0
-        self.object.idVar = OCBase.alloc().init_(
-            lambda: setattr(self, "deleted", 1)  # noqa: B010
-        )
-        del self.object
-        del pool
+        with objc.autorelease_pool():
+            self.deleted = 0
+            self.object.idVar = OCBase.alloc().init_(
+                lambda: setattr(self, "deleted", 1)  # noqa: B010
+            )
+            del self.object
         self.assertEqual(self.deleted, 1)
 
     def testDelete(self):

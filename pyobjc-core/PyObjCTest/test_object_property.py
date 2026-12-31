@@ -21,8 +21,7 @@ class OCCopy(NSObject):
         return self.copyWithZone_(None)
 
     def copyWithZone_(self, zone):
-        v = OCCopy.allocWithZone_(zone).init()
-        return v
+        return OCCopy.allocWithZone_(zone).init()
 
 
 class OCObserve(NSObject):
@@ -116,6 +115,8 @@ class TestObjectProperty(TestCase):
         self.assertEqual(s.methodReturnType(), objc._C_INT)
         s = o.methodSignatureForSelector_(b"p6")
         self.assertEqual(s.methodReturnType(), objc._C_DBL)
+
+        del o
 
     def testDepends(self):
         class OCTestObjectProperty2(NSObject):

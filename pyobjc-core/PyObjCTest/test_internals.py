@@ -413,19 +413,18 @@ class TestReleasePoolManagement(TestCase):
     def test_draining_outer_pool(self):
         objc.removeAutoreleasePool()
 
-        pool = objc.lookUpClass("NSAutoreleasePool").alloc().init()
+        with objc.autorelease_pool():
 
-        objc.recycleAutoreleasePool()
-        record = []
-        v = OC_ReleasePool_Recorder.alloc().initWithCallback_(
-            lambda: record.append(True)
-        )
-        self.assertEqual(record, [])
-        v.retain()
-        v.autorelease()
-        del v
-        self.assertEqual(record, [])
-        del pool
+            objc.recycleAutoreleasePool()
+            record = []
+            v = OC_ReleasePool_Recorder.alloc().initWithCallback_(
+                lambda: record.append(True)
+            )
+            self.assertEqual(record, [])
+            v.retain()
+            v.autorelease()
+            del v
+            self.assertEqual(record, [])
         self.assertEqual(record, [True])
 
         # The automatic recycle pool is cleared when the

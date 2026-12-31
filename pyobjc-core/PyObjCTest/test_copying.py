@@ -6,7 +6,6 @@ from PyObjCTest.copying import OC_CopyBase, OC_CopyHelper, OC_CopyFails
 from PyObjCTools.TestSupport import TestCase
 
 NSObject = objc.lookUpClass("NSObject")
-NSAutoreleasePool = objc.lookUpClass("NSAutoreleasePool")
 
 
 def funcattr(**kwds):
@@ -122,9 +121,8 @@ class TestNSCopying(TestCase):
         self.assertEqual(v.copyWithZone_.callable.occlass, "OC_TestCopy1")
         del v
 
-        p = NSAutoreleasePool.alloc().init()
-        o = OC_CopyHelper.doCopySetup_(OC_TestCopy1)
-        del p
+        with objc.autorelease_pool():
+            o = OC_CopyHelper.doCopySetup_(OC_TestCopy1)
 
         self.assertEqual(o.x, 42)
         self.assertEqual(o.y, 24)
@@ -150,25 +148,22 @@ class TestNSCopying(TestCase):
         self.assertEqual(o.copyWithZone_.callable.occlass, "OC_TestCopy4")
         del o
 
-        p = NSAutoreleasePool.alloc().init()
-        o = OC_CopyHelper.doCopySetup_(OC_TestCopy2)
-        del p
+        with objc.autorelease_pool():
+            o = OC_CopyHelper.doCopySetup_(OC_TestCopy2)
 
         self.assertEqual(o.x, 42)
         self.assertEqual(o.y, 24)
         self.assertEqual(o.intVal(), 40)
 
-        p = NSAutoreleasePool.alloc().init()
-        o = OC_CopyHelper.doCopySetup_(OC_TestCopy3)
-        del p
+        with objc.autorelease_pool():
+            o = OC_CopyHelper.doCopySetup_(OC_TestCopy3)
 
         self.assertEqual(o.x, 42)
         self.assertEqual(o.y, 24)
         self.assertEqual(o.intVal(), 40)
 
-        p = NSAutoreleasePool.alloc().init()
-        o = OC_CopyHelper.doCopySetup_(OC_TestCopy4)
-        del p
+        with objc.autorelease_pool():
+            o = OC_CopyHelper.doCopySetup_(OC_TestCopy4)
 
         self.assertEqual(o.x, 42)
         self.assertEqual(o.y, 24)
@@ -184,11 +179,10 @@ class TestNSCopying(TestCase):
         v = OC_TestCopy1.alloc().init()
         v.modify()
 
-        p = NSAutoreleasePool.alloc().init()
-        o = v.copy()
-        v.x = 20
-        del v
-        del p
+        with objc.autorelease_pool():
+            o = v.copy()
+            v.x = 20
+            del v
 
         self.assertEqual(o.x, 42)
         self.assertEqual(o.y, 24)

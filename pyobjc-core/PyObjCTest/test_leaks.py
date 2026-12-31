@@ -5,7 +5,7 @@ Check if we manage retainCounts correctly.
 import gc
 
 import objc
-from PyObjCTest.fnd import NSAutoreleasePool, NSMutableArray, NSObject
+from PyObjCTest.fnd import NSMutableArray, NSObject
 from PyObjCTools.TestSupport import TestCase
 from objc import super  # noqa: A004
 
@@ -57,15 +57,13 @@ class TestRetains(TestCase):
 
         LeaksDel = 0
         self.assertEqual(LeaksDel, 0)
-        pool = NSAutoreleasePool.alloc().init()
-        c = NSMutableArray.arrayWithArray_([LeaksClass.alloc().init()])
-        del pool
+        with objc.autorelease_pool():
+            c = NSMutableArray.arrayWithArray_([LeaksClass.alloc().init()])
 
-        pool = NSAutoreleasePool.alloc().init()
-        self.assertIsNotNone(c)
-        self.assertEqual(LeaksDel, 0)
-        del c
-        del pool
+        with objc.autorelease_pool():
+            self.assertIsNotNone(c)
+            self.assertEqual(LeaksDel, 0)
+            del c
         self.assertEqual(LeaksDel, 1)
 
     def testOCClass2(self):
@@ -73,39 +71,33 @@ class TestRetains(TestCase):
 
         LeaksDel = 0
         self.assertEqual(LeaksDel, 0)
-        pool = NSAutoreleasePool.alloc().init()
-        c = NSMutableArray.alloc()
-        c = c.initWithArray_([LeaksClass.alloc().init()])
-        del pool
+        with objc.autorelease_pool():
+            c = NSMutableArray.alloc()
+            c = c.initWithArray_([LeaksClass.alloc().init()])
 
-        pool = NSAutoreleasePool.alloc().init()
-        self.assertIsNotNone(c)
-        self.assertEqual(LeaksDel, 0)
-        del c
-        del pool
+        with objc.autorelease_pool():
+            self.assertIsNotNone(c)
+            self.assertEqual(LeaksDel, 0)
+            del c
         self.assertEqual(LeaksDel, 1)
 
     def testSlots(self):
         global LeaksDel
 
         LeaksDel = 0
-        pool = NSAutoreleasePool.alloc().init()
-
-        o = SlottedClass.alloc().init()
-        self.assertEqual(LeaksDel, 0)
-        del o
-        del pool
+        with objc.autorelease_pool():
+            o = SlottedClass.alloc().init()
+            self.assertEqual(LeaksDel, 0)
+            del o
         self.assertEqual(LeaksDel, 1)
 
     def testMembers(self):
         global LeaksDel
 
         LeaksDel = 0
-        pool = NSAutoreleasePool.alloc().init()
-
-        o = MemberClass.alloc().init()
-        self.assertEqual(LeaksDel, 0)
-        del o
-        del pool
+        with objc.autorelease_pool():
+            o = MemberClass.alloc().init()
+            self.assertEqual(LeaksDel, 0)
+            del o
         gc.collect()
         self.assertEqual(LeaksDel, 1)

@@ -12,7 +12,6 @@ import objc
 from PyObjCTest.locking import OC_LockTest
 from PyObjCTools.TestSupport import TestCase
 
-NSAutoreleasePool = objc.lookUpClass("NSAutoreleasePool")
 NSObject = objc.lookUpClass("NSObject")
 
 
@@ -23,24 +22,21 @@ class OtherThread(threading.Thread):
         threading.Thread.__init__(self)
 
     def run(self):
-        pool = NSAutoreleasePool.alloc().init()
+        with objc.autorelease_pool():
+            lck = objc.object_lock(self.obj)
 
-        lck = objc.object_lock(self.obj)
+            for i in range(6):
+                time.sleep(0.05)
+                lck.lock()
+                if self.obj.isLocked():
+                    self.obj.appendToList_("LOCK FOUND")
 
-        for i in range(6):
-            time.sleep(0.05)
-            lck.lock()
-            if self.obj.isLocked():
-                self.obj.appendToList_("LOCK FOUND")
-
-            self.obj.setLocked_(True)
-            self.obj.appendToList_("thread %d a" % (i,))
-            time.sleep(0.5)
-            self.obj.appendToList_("thread %d b" % (i,))
-            self.obj.setLocked_(False)
-            lck.unlock()
-
-        del pool
+                self.obj.setLocked_(True)
+                self.obj.appendToList_("thread %d a" % (i,))
+                time.sleep(0.5)
+                self.obj.appendToList_("thread %d b" % (i,))
+                self.obj.setLocked_(False)
+                lck.unlock()
 
 
 class ObjCThread(threading.Thread):
@@ -50,13 +46,11 @@ class ObjCThread(threading.Thread):
         threading.Thread.__init__(self)
 
     def run(self):
-        pool = NSAutoreleasePool.alloc().init()
+        with objc.autorelease_pool():
+            native = OC_LockTest.alloc().init()
+            native.threadFunc_(self.obj)
 
-        native = OC_LockTest.alloc().init()
-        native.threadFunc_(self.obj)
-
-        del native
-        del pool
+            del native
 
 
 class BaseClass(objc.lookUpClass("NSObject")):

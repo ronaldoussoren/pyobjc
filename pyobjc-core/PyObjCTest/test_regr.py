@@ -13,12 +13,13 @@ import objc.simd
 import objc
 from PyObjCTest import copying, structargs
 from PyObjCTest import testbndl  # noqa: F401
-from PyObjCTest.fnd import NSAutoreleasePool, NSObject
+from PyObjCTest.fnd import NSObject
 from PyObjCTest.testbndl import OC_TestClass1
 from PyObjCTest.properties import OCPropertyDefinitions
 from PyObjCTools.TestSupport import TestCase, NoObjCClass
 from .objectint import OC_ObjectInt
 from .test_metadata import OC_MetaDataTest
+from objc import super  # noqa: A004
 
 rct = structargs.StructArgClass.someRect.__metadata__()["retval"]["type"]
 
@@ -292,12 +293,14 @@ class OC_LeakTest_20090704_init(NSObject):
     def dealloc(self):
         global gDeallocCounter
         gDeallocCounter += 1
+        super().dealloc()
 
 
 class OC_LeakTest_20090704_noinit(NSObject):
     def dealloc(self):
         global gDeallocCounter
         gDeallocCounter += 1
+        super().dealloc()
 
 
 class TestInitMemoryLeak(TestCase):
@@ -307,32 +310,24 @@ class TestInitMemoryLeak(TestCase):
 
         global gDeallocCounter
 
-        pool = NSAutoreleasePool.alloc().init()
-        try:
+        with objc.autorelease_pool():
             v = copying.OC_CopyHelper.newObjectOfClass_(OC_LeakTest_20090704_noinit)
             self.assertIsInstance(v, OC_LeakTest_20090704_noinit)
 
             gDeallocCounter = 0
             del v
 
-        finally:
-            del pool
-
-        self.assertNotEqual(gDeallocCounter, 0)
+        self.assertEqual(gDeallocCounter, 1)
 
     def testWithPythonInit(self):
         global gDeallocCounter
 
-        pool = NSAutoreleasePool.alloc().init()
-        try:
+        with objc.autorelease_pool():
             v = copying.OC_CopyHelper.newObjectOfClass_(OC_LeakTest_20090704_init)
             self.assertIsInstance(v, OC_LeakTest_20090704_init)
 
             gDeallocCounter = 0
             del v
-
-        finally:
-            del pool
 
         self.assertNotEqual(gDeallocCounter, 0)
 

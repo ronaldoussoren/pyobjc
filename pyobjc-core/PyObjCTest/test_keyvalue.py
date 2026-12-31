@@ -15,7 +15,6 @@ from PyObjCTest.fnd import (
     NSArray,
     NSKeyValueObservingOptionOld,
     NSKeyValueObservingOptionNew,
-    NSAutoreleasePool,
 )
 from PyObjCTest.keyvaluehelper import (
     PyObjCTestObserver,
@@ -806,79 +805,78 @@ if PyObjCTest_KeyValueObserver is not None:
             self.assertEqual(DEALLOCS, before + 1, "Leaking an observed object")
 
         def testObserving(self):
-            outer_pool = NSAutoreleasePool.alloc().init()  # noqa: F841
-            observer = PyObjCTestObserver.alloc().init()
+            with objc.autorelease_pool():
+                observer = PyObjCTestObserver.alloc().init()
 
-            o = PyObjCTestObserved1.alloc().init()
+                o = PyObjCTestObserved1.alloc().init()
 
-            self.assertEqual(o.bar(), None)
-            o.setBar_("hello")
-            self.assertEqual(o.bar(), "hello")
+                self.assertEqual(o.bar(), None)
+                o.setBar_("hello")
+                self.assertEqual(o.bar(), "hello")
 
-            # See below
-            PyObjCTestObserved1.FOOBASE = "base3"
-            try:
-                o.setFoo_("yyy")
-                self.assertEqual(o.foo(), "base3yyy")
-            finally:
-                PyObjCTestObserved1.FOOBASE = "base"
+                # See below
+                PyObjCTestObserved1.FOOBASE = "base3"
+                try:
+                    o.setFoo_("yyy")
+                    self.assertEqual(o.foo(), "base3yyy")
+                finally:
+                    PyObjCTestObserved1.FOOBASE = "base"
 
-            # XXX: To be debugged, when flags == 0 everything is fine,
-            # otherwise we leak a reference
-            o.addObserver_forKeyPath_options_context_(
-                observer,
-                "bar",
-                (NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld),
-                0,
-            )
-            o.addObserver_forKeyPath_options_context_(
-                observer,
-                "foo",
-                (NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld),
-                0,
-            )
+                # XXX: To be debugged, when flags == 0 everything is fine,
+                # otherwise we leak a reference
+                o.addObserver_forKeyPath_options_context_(
+                    observer,
+                    "bar",
+                    (NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld),
+                    0,
+                )
+                o.addObserver_forKeyPath_options_context_(
+                    observer,
+                    "foo",
+                    (NSKeyValueObservingOptionNew | NSKeyValueObservingOptionOld),
+                    0,
+                )
 
-            try:
-                o.setBar_("world")
+                try:
+                    o.setBar_("world")
+                    self.assertEqual(o.bar(), "world")
+
+                    o.setFoo_("xxx")
+                    self.assertEqual(o.foo(), "basexxx")
+
+                    # Change a "class" attribute, and make sure the object sees
+                    # that change (e.g. the fact that Cocoa changes the ISA pointer
+                    # should be mostly invisible)
+                    PyObjCTestObserved1.FOOBASE = "base2"
+
+                    o.setFoo_("yyy")
+                    self.assertEqual(o.foo(), "base2yyy")
+
+                finally:
+                    o.removeObserver_forKeyPath_(observer, "bar")
+                    o.removeObserver_forKeyPath_(observer, "foo")
+                    PyObjCTestObserved1.FOOBASE = "base"
+
+                self.assertEqual(len(observer.observed), 3)
+
+                self.assertEqual(
+                    observer.observed[0],
+                    ("bar", o, {"kind": 1, "new": "world", "old": "hello"}, 0),
+                )
+                self.assertEqual(
+                    observer.observed[1],
+                    ("foo", o, {"kind": 1, "new": "basexxx", "old": "base3yyy"}, 0),
+                )
+                self.assertEqual(
+                    observer.observed[2],
+                    ("foo", o, {"kind": 1, "new": "base2yyy", "old": "basexxx"}, 0),
+                )
                 self.assertEqual(o.bar(), "world")
 
-                o.setFoo_("xxx")
-                self.assertEqual(o.foo(), "basexxx")
+                del observer
 
-                # Change a "class" attribute, and make sure the object sees
-                # that change (e.g. the fact that Cocoa changes the ISA pointer
-                # should be mostly invisible)
-                PyObjCTestObserved1.FOOBASE = "base2"
-
-                o.setFoo_("yyy")
-                self.assertEqual(o.foo(), "base2yyy")
-
-            finally:
-                o.removeObserver_forKeyPath_(observer, "bar")
-                o.removeObserver_forKeyPath_(observer, "foo")
-                PyObjCTestObserved1.FOOBASE = "base"
-
-            self.assertEqual(len(observer.observed), 3)
-
-            self.assertEqual(
-                observer.observed[0],
-                ("bar", o, {"kind": 1, "new": "world", "old": "hello"}, 0),
-            )
-            self.assertEqual(
-                observer.observed[1],
-                ("foo", o, {"kind": 1, "new": "basexxx", "old": "base3yyy"}, 0),
-            )
-            self.assertEqual(
-                observer.observed[2],
-                ("foo", o, {"kind": 1, "new": "base2yyy", "old": "basexxx"}, 0),
-            )
-            self.assertEqual(o.bar(), "world")
-
-            del observer
-
-            before = DEALLOCS
-            del o
-            del outer_pool
+                before = DEALLOCS
+                del o
             self.assertEqual(DEALLOCS, before + 1, "Leaking an observed object")
 
         def testObserving2(self):
