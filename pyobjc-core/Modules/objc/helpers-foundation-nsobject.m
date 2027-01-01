@@ -195,9 +195,11 @@ static PyObject* _Nullable call_NSObject_allocWithZone_(PyObject* method, PyObje
             @try {
                 result = ((id (*)(Class, SEL, NSZone*))anIMP)(aClass, aSel, zone);
 
-            } @catch (NSObject* localException) {   // LCOV_EXCL_LINE
-                PyObjCErr_FromObjC(localException); // LCOV_EXCL_LINE
+            } @catch (NSObject* localException) { // LCOV_EXCL_LINE
+                // LCOV_EXCL_START
+                PyObjCErr_FromObjC(localException);
                 result = nil;
+                // LCOV_EXCL_STOP
             }
         Py_END_ALLOW_THREADS
 
@@ -283,7 +285,7 @@ mkimp_NSObject_allocWithZone_(PyObject*              callable,
           } // LCOV_EXCL_LINE
 
           zn = pythonify_c_value(@encode(NSZone*), &zone);
-          if (zn == NULL) {
+          if (zn == NULL) { // LCOV_BR_EXCL_LINE
               // LCOV_EXCL_START
               Py_CLEAR(v);
               PyObjC_GIL_FORWARD_EXC();

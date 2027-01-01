@@ -3221,8 +3221,8 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                 /* Allocate space and encode */
 
                 sz = PyObjCRT_SizeOfType(argtype);
-                if (sz == -1) {
-                    return -1;
+                if (unlikely(sz == -1)) { // LCOV_BR_EXCL_LINE
+                    return -1;            // LCOV_EXCL_LINE
                 }
                 byref[i] = PyMem_Malloc(sz);
                 if (unlikely(byref[i] == NULL)) { // LCOV_BR_EXCL_LINE
@@ -3818,11 +3818,6 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                     } else {
                         PyErr_Clear();
 
-                        if (byref[i] != NULL) {
-                            PyMem_Free(byref[i]);
-                            byref[i] = NULL;
-                        }
-
                         byref[i] = PyMem_Malloc(count * PyObjCRT_SizeOfType(resttype));
                         if (unlikely(byref[i] == NULL)) { // LCOV_BR_EXCL_LINE
                             // LCOV_EXCL_START
@@ -3879,8 +3874,6 @@ PyObjCFFI_ParseArguments(PyObjCMethodSignature* methinfo, Py_ssize_t argOffset,
                                                     "array size in invalid argument");
                                     return -1;
                                 }
-                                if (byref[i] != NULL)
-                                    abort();
                                 count = extract_count(
                                     methinfo->argtype[i]->arrayArg - (int)argOffset,
                                     methinfo->argtype[methinfo->argtype[i]->arrayArg]

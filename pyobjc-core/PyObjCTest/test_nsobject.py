@@ -6,6 +6,7 @@ import tempfile
 from PyObjCTools.TestSupport import TestCase, NoObjCClass
 from PyObjCTest.helpernsobject import (
     OC_AllocRaises,
+    OC_AllocNil,
     OC_RefcountRaises,
     OC_CustomMethods,
 )
@@ -15,6 +16,9 @@ NSObject = objc.lookUpClass("NSObject")
 
 objc.registerMetaDataForSelector(
     b"OC_AllocRaises", b"invokeAlloc:", {"retval": {"already_retained": True}}
+)
+objc.registerMetaDataForSelector(
+    b"OC_AllocRaises", b"invokeAllocWithZone:", {"retval": {"already_retained": True}}
 )
 
 
@@ -26,6 +30,12 @@ class Py_AllocRaises(NSObject):
     @classmethod
     def alloc(cls):
         raise SomeException("alloc")
+
+
+class Py_AllocWithZoneRaises(NSObject):
+    @classmethod
+    def allocWithZone_(cls, zone):
+        raise SomeException("allocWithZone")
 
 
 class Py_RefCountRaises(NSObject):
@@ -116,6 +126,13 @@ class TestNSObjectSupport(TestCase):
         with self.assertRaisesRegex(TypeError, ".*expected no arguments, got 1"):
             NSObject.alloc(42)
 
+    def test_invalid_allocWithZone(self):
+        with self.assertRaisesRegex(TypeError, ".*expected 1 arguments, got 2"):
+            NSObject.allocWithZone_(42, 0)
+
+        with self.assertRaisesRegex(ValueError, "depythonifying 'pointer', got 'int'"):
+            NSObject.allocWithZone_(42)
+
     def test_invalid_cls(self):
         with self.assertRaisesRegex(
             TypeError, "Expecting subclass of NSObject as self, got 42"
@@ -130,6 +147,27 @@ class TestNSObjectSupport(TestCase):
 
         with self.assertRaisesRegex(objc.error, "SomeException - Some Reason"):
             imp(OC_AllocRaises)
+
+    def test_allocWithZone_raises(self):
+        with self.assertRaisesRegex(objc.error, "SomeException - Some Reason"):
+            OC_AllocRaises.allocWithZone_(None).init()
+
+        imp = OC_AllocRaises.methodForSelector_("allocWithZone:")
+
+        with self.assertRaisesRegex(objc.error, "SomeException - Some Reason"):
+            imp(OC_AllocRaises, None)
+
+    def test_alloc_returns_nil(self):
+        self.assertIs(OC_AllocNil.alloc(), None)
+
+        imp = OC_AllocNil.methodForSelector_("alloc")
+        self.assertIs(imp(OC_AllocNil), None)
+
+    def test_allocWithZone_returns_nil(self):
+        self.assertIs(OC_AllocNil.allocWithZone_(None), None)
+
+        imp = OC_AllocNil.methodForSelector_("allocWithZone:")
+        self.assertIs(imp(OC_AllocNil, None), None)
 
     def test_invalid_dealloc(self):
         o = NSObject.alloc().init()
@@ -240,6 +278,10 @@ class TestNSObjectSupport(TestCase):
         with self.assertRaisesRegex(SomeException, "alloc"):
             OC_AllocRaises.invokeAlloc_(Py_AllocRaises)
 
+    def test_python_allocWithZone_raises(self):
+        with self.assertRaisesRegex(SomeException, "allocWithZone"):
+            OC_AllocRaises.invokeAllocWithZone_(Py_AllocWithZoneRaises)
+
     def test_python_alloc(self):
         count = 0
 
@@ -254,6 +296,20 @@ class TestNSObjectSupport(TestCase):
         self.assertIsInstance(v, Py_AllocPasses)
         self.assertEqual(count, 1)
 
+    def test_python_allocWithZone(self):
+        count = 0
+
+        class Py_AllocWithZonePasses(NSObject):
+            @classmethod
+            def allocWithZone_(cls, zone):
+                nonlocal count
+                count += 1
+                return super().allocWithZone_(zone)
+
+        v = OC_AllocRaises.invokeAllocWithZone_(Py_AllocWithZonePasses).init()
+        self.assertIsInstance(v, Py_AllocWithZonePasses)
+        self.assertEqual(count, 1)
+
     def test_alloc_returns_invalid(self):
         class Py_AllocReturnsInvalid(NSObject):
             def alloc(cls):
@@ -261,6 +317,14 @@ class TestNSObjectSupport(TestCase):
 
         with self.assertRaisesRegex(TypeError, "Cannot proxy"):
             OC_AllocRaises.invokeAlloc_(Py_AllocReturnsInvalid).init()
+
+    def test_allocWithZone_returns_invalid(self):
+        class Py_AllocWithZoneReturnsInvalid(NSObject):
+            def allocWithZone_(cls, zone):
+                return NoObjCClass()
+
+        with self.assertRaisesRegex(TypeError, "Cannot proxy"):
+            OC_AllocRaises.invokeAlloc_(Py_AllocWithZoneReturnsInvalid).init()
 
     def test_python_retain_release(self):
         obj = Py_RefCountRaises.alloc().init()

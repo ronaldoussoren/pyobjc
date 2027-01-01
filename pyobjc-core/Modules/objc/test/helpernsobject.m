@@ -18,9 +18,21 @@ NS_ASSUME_NONNULL_BEGIN
                                  userInfo:nil];
 }
 
++ (instancetype)allocWithZone:(NSZone*)zone
+{
+    @throw [NSException exceptionWithName:@"SomeException"
+                                   reason:@"Some Reason"
+                                 userInfo:nil];
+}
+
 + (instancetype)invokeAlloc:(Class)cls NS_RETURNS_RETAINED
 {
     return [cls alloc];
+}
+
++ (instancetype)invokeAllocWithZone:(Class)cls NS_RETURNS_RETAINED
+{
+    return [cls allocWithZone:NULL];
 }
 
 + (void)invoke:(SEL)sel on:(NSObject*)object
@@ -186,6 +198,22 @@ virtual_class_imp(id  self __attribute__((__unused__)),
 
 @end
 
+@interface OC_AllocNil : NSObject {
+}
+@end
+
+@implementation OC_AllocNil
++ (instancetype)alloc
+{
+    return nil;
+}
+
++ (instancetype)allocWithZone:(NSZone*)zone
+{
+    return nil;
+}
+@end
+
 static PyMethodDef mod_methods[] = {{0, 0, 0, 0}};
 
 static int
@@ -197,6 +225,11 @@ mod_exec_module(PyObject* m)
 
     if (PyModule_AddObject(m, // LCOV_BR_EXCL_LINE
                            "OC_AllocRaises", PyObjC_IdToPython([OC_AllocRaises class]))
+        < 0) {
+        return -1; // LCOV_EXCL_LINE
+    }
+    if (PyModule_AddObject(m, // LCOV_BR_EXCL_LINE
+                           "OC_AllocNil", PyObjC_IdToPython([OC_AllocNil class]))
         < 0) {
         return -1; // LCOV_EXCL_LINE
     }

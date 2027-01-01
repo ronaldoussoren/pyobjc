@@ -68,6 +68,45 @@ class TestBasicIMP(TestCase):
         self.assertIsInstance(o2, NSObject)
         self.assertIsNot(o, o2)
 
+    def testAllocWithZone(self):
+        cls = NSObject
+        m = cls.pyobjc_classMethods.methodForSelector_("allocWithZone:")
+        self.assertIsInstance(m, objc.IMP)
+        self.assertTrue(m.__metadata__()["classmethod"])
+        self.assertEqual(
+            m.__metadata__()["retval"].get("already_retained"),
+            cls.alloc.__metadata__()["retval"].get("already_retained"),
+        )
+        self.assertEqual(m.selector, b"allocWithZone:")
+
+        with self.assertRaisesRegex(TypeError, "Missing argument: self"):
+            m()
+
+        with self.assertRaisesRegex(TypeError, "expected 1 arguments, got 0"):
+            m(cls)
+
+        o = m(cls, None).init()
+        self.assertIsInstance(o, cls)
+
+        o = NSArray.alloc()
+        m = o.methodForSelector_("init")
+
+        # XXX: Need to recreate the value because
+        #      calling a method on a partially
+        #      initialed value resets the object
+        #      reference (see comment in selector.m)
+        o = NSArray.allocWithZone_(None)
+
+        o2 = m(o)
+        self.assertEqual(o2, [])
+        self.assertIsInstance(o2, NSArray)
+
+        o = NSObject.allocWithZone_(None).init()
+        i = NSObject.methodForSelector_(b"allocWithZone:")
+        o2 = i(o, None).init()
+        self.assertIsInstance(o2, NSObject)
+        self.assertIsNot(o, o2)
+
     def testInit1(self):
         cls = NSObject
         m = cls.instanceMethodForSelector_("init")

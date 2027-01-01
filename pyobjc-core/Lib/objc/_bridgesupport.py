@@ -19,6 +19,7 @@ ctypes = None
 
 for method in (
     b"alloc",
+    b"allocWithZone:",
     b"copy",
     b"copyWithZone:",
     b"mutableCopy",
