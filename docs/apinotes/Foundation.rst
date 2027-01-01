@@ -136,6 +136,21 @@ NSMapTable
   a maptable with this personality for the keys or values will crash your program.
 
 
+``NSNotificationCenter``
+........................
+
+* ``-addObserver:selector:name:object:``
+
+  ``NSNotificationCenter`` stores unretained (weak) references to the
+  registered observer (and to the ``object`` argument).  Keep a strong Python
+  reference to each observer for as long as it remains registered, use an
+  ``NSObject`` subclass for the observer, and call ``removeObserver:`` before
+  the observer is deallocated.  Passing a plain Python object as the observer
+  will leave a dangling pointer once the autoreleased proxy is deallocated,
+  unless an Objective-C container retains that proxy.  See :doc:`/core/intro`
+  for details on Objective-C weak references and Python proxies.
+
+
 Generic Macros
 ..............
 
